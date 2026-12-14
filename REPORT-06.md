@@ -112,7 +112,7 @@ Pixel look: NOT RUN. The image reader returned no pixels. Contact sheets are at 
 
 ### Zip
 
-Built after commit `20fd0ac`. A later report commit does not change the zip contents. Rebuild after that commit and put the new size and SHA in the proof table below if they differ.
+`/Users/cormacrobinson/Downloads/cokama-price-lists.zip` is 189044 bytes. SHA-256 `741bd87840cd31a7c5309a6e4cffafb2ff5540f876a371dcadede9b2a85558af`. File time 09:42:16, later than commit `fb1ead1` at 09:42:14. The unzipped folder is `cokama-price-lists`, contains the prefixed Theme class, and has no PhpSpreadsheet, tests, `node_modules`, `.git` or `composer.lock`.
 
 ## Done gates
 
@@ -196,7 +196,7 @@ Docker smoke is CLOUD for every plugin. Core has no plugin zip, Plugin Check or 
 | Plugin Check 0/0 | PASS | unzipped zip, no errors, no warning rows |
 | check-suppressions = 0 | PASS | printed 0 |
 | Readme reviewer-eye read | PASS | 80 character summary, FAQ, one Pro sentence |
-| Zip | PASS | see proof after the final rebuild |
+| Zip | PASS | 189044 bytes, SHA `741bd87840cd31a7c5309a6e4cffafb2ff5540f876a371dcadede9b2a85558af` |
 | Screenshots taken | PASS | 8 shots, 6 themes, both contact sheets, DOM counts 0 |
 | Screenshots looked at | NOT RUN | image pixels were not returned |
 | PR opened and CI green | FAIL | branch CI green; pull request not opened because the PR tool targeted Homebrew/brew |
