@@ -211,7 +211,132 @@ cokama-price-lists: check-suppressions: 0
 
 ## Proof table
 
-PENDING COMMAND OUTPUT (replaced after final push).
+Printed with the commands below (run after final code push and zip rebuild):
+
+```text
+===== cokama-import-core =====
+git status --short | wc -l = 0
+git log @{u}..HEAD --oneline | wc -l = 0
+gh pr checks 1:
+    14 pass
+zip: N/A (shared library)
+ls -la .wordpress-org/: N/A (none)
+===== cokama-spreadsheet-tables =====
+git status --short | wc -l = 0
+git log @{u}..HEAD --oneline | wc -l = 0
+gh pr checks 1:
+    14 pass
+zip: cokama-spreadsheet-tables.zip size=2061807 sha256=6fe3688c83a4e1eb194cd683bb4cb9df2fe43b544883af9722f9df5de85a1448
+zip_mtime=2026-12-14 11:45:55 GMT last_commit=2026-12-14 11:29:48 GMT mtime_after_commit=yes
+ls -la .wordpress-org/:
+total 5984
+drwxr-xr-x@ 16 cormacrobinson  staff      512 Dec 14 09:13 .
+drwxr-xr-x@ 34 cormacrobinson  staff     1088 Dec 14 11:16 ..
+-rw-r--r--@  1 cormacrobinson  staff  1492935 Dec 14 09:13 contact-sheet.png
+-rw-r--r--@  1 cormacrobinson  staff    46456 Dec 13 22:51 screenshot-1.png
+-rw-r--r--@  1 cormacrobinson  staff    46192 Dec 13 22:51 screenshot-10.png
+-rw-r--r--@  1 cormacrobinson  staff    72972 Dec 13 22:51 screenshot-11.png
+-rw-r--r--@  1 cormacrobinson  staff    44944 Dec 13 22:51 screenshot-12.png
+-rw-r--r--@  1 cormacrobinson  staff   109444 Dec 13 22:51 screenshot-2.png
+-rw-r--r--@  1 cormacrobinson  staff    78129 Dec 13 22:51 screenshot-3.png
+-rw-r--r--@  1 cormacrobinson  staff    97364 Dec 13 22:51 screenshot-4.png
+-rw-r--r--@  1 cormacrobinson  staff    82455 Dec 13 22:51 screenshot-5.png
+-rw-r--r--@  1 cormacrobinson  staff   288367 Dec 13 22:51 screenshot-6.png
+-rw-r--r--@  1 cormacrobinson  staff    97697 Dec 13 22:51 screenshot-7.png
+-rw-r--r--@  1 cormacrobinson  staff    58124 Dec 13 22:51 screenshot-8.png
+-rw-r--r--@  1 cormacrobinson  staff    32101 Dec 13 22:51 screenshot-9.png
+-rw-r--r--@  1 cormacrobinson  staff   491301 Dec 14 11:18 theme-contact-sheet.png
+===== cokama-spreadsheet-tables-pro =====
+git status --short | wc -l = 0
+git log @{u}..HEAD --oneline | wc -l = 0
+gh pr checks 1:
+    14 pass
+zip: cokama-spreadsheet-tables-pro.zip size=1297435 sha256=202e043e00d839de966ae2670f11d231d3f8b588429172356f14d4abb5c0cf92
+zip_mtime=2026-12-14 11:46:10 GMT last_commit=2026-12-14 11:29:48 GMT mtime_after_commit=yes
+ls -la .wordpress-org/:
+total 6904
+drwxr-xr-x@ 11 cormacrobinson  staff      352 Dec 14 09:15 .
+drwxr-xr-x@ 36 cormacrobinson  staff     1152 Dec 14 11:43 ..
+-rw-r--r--@  1 cormacrobinson  staff  1150550 Dec 14 11:12 contact-sheet.png
+-rw-r--r--@  1 cormacrobinson  staff   254583 Dec 14 11:12 screenshot-1.png
+-rw-r--r--@  1 cormacrobinson  staff   359342 Dec 14 11:12 screenshot-2.png
+-rw-r--r--@  1 cormacrobinson  staff   416393 Dec 14 11:12 screenshot-3.png
+-rw-r--r--@  1 cormacrobinson  staff   375789 Dec 14 11:12 screenshot-4.png
+-rw-r--r--@  1 cormacrobinson  staff   224006 Dec 14 11:12 screenshot-5.png
+-rw-r--r--@  1 cormacrobinson  staff   406796 Dec 14 11:12 screenshot-6.png
+-rw-r--r--@  1 cormacrobinson  staff   254403 Dec 14 11:12 screenshot-7.png
+-rw-r--r--@  1 cormacrobinson  staff    73748 Dec 14 11:12 screenshot-8.png
+===== cokama-timetables =====
+git status --short | wc -l = 0
+git log @{u}..HEAD --oneline | wc -l = 0
+gh pr checks 1:
+    14 pass
+zip: cokama-timetables.zip size=208142 sha256=6b6792ebb2f1b706316e9f7b18efc17f5dacde8264b033f6d460e31d09cd19e8
+zip_mtime=2026-12-14 11:46:11 GMT last_commit=2026-12-14 11:29:48 GMT mtime_after_commit=yes
+ls -la .wordpress-org/:
+total 9168
+drwxr-xr-x@ 13 cormacrobinson  staff      416 Dec 13 22:47 .
+drwxr-xr-x@ 34 cormacrobinson  staff     1088 Dec 14 11:44 ..
+-rw-r--r--@  1 cormacrobinson  staff  1646863 Dec 14 11:14 contact-sheet.png
+-rw-r--r--@  1 cormacrobinson  staff    84589 Dec 14 11:12 screenshot-1.png
+-rw-r--r--@  1 cormacrobinson  staff   156783 Dec 14 11:12 screenshot-2.png
+-rw-r--r--@  1 cormacrobinson  staff   148424 Dec 14 11:12 screenshot-3.png
+-rw-r--r--@  1 cormacrobinson  staff    89983 Dec 14 11:12 screenshot-4.png
+-rw-r--r--@  1 cormacrobinson  staff    57405 Dec 14 11:12 screenshot-5.png
+-rw-r--r--@  1 cormacrobinson  staff   111451 Dec 14 11:12 screenshot-6.png
+-rw-r--r--@  1 cormacrobinson  staff   109718 Dec 14 11:12 screenshot-7.png
+-rw-r--r--@  1 cormacrobinson  staff    61356 Dec 14 11:12 screenshot-8.png
+-rw-r--r--@  1 cormacrobinson  staff   105727 Dec 14 11:12 screenshot-9.png
+-rw-r--r--@  1 cormacrobinson  staff  1159837 Dec 14 11:15 theme-contact-sheet.png
+===== cokama-stock-ticker =====
+git status --short | wc -l = 0
+git log @{u}..HEAD --oneline | wc -l = 0
+gh pr checks 1:
+    14 pass
+zip: cokama-stock-ticker.zip size=190150 sha256=cb7897b89f810ce0e3b7e36d3810e0c7d8a2bfe7af747339a2ad83e26fa09209
+zip_mtime=2026-12-14 11:46:12 GMT last_commit=2026-12-14 11:29:48 GMT mtime_after_commit=yes
+ls -la .wordpress-org/:
+total 2816
+drwxr-xr-x@ 12 cormacrobinson  staff     384 Dec 13 23:06 .
+drwxr-xr-x@ 35 cormacrobinson  staff    1120 Dec 14 11:33 ..
+-rw-r--r--@  1 cormacrobinson  staff  607512 Dec 14 11:15 contact-sheet.png
+-rw-r--r--@  1 cormacrobinson  staff  270280 Dec 14 11:15 screenshot-1.png
+-rw-r--r--@  1 cormacrobinson  staff  363779 Dec 14 11:15 screenshot-2.png
+-rw-r--r--@  1 cormacrobinson  staff    6973 Dec 14 11:15 screenshot-3.png
+-rw-r--r--@  1 cormacrobinson  staff   38229 Dec 14 11:15 screenshot-4.png
+-rw-r--r--@  1 cormacrobinson  staff   20016 Dec 14 11:15 screenshot-5.png
+-rw-r--r--@  1 cormacrobinson  staff   45907 Dec 14 11:15 screenshot-6.png
+-rw-r--r--@  1 cormacrobinson  staff   28673 Dec 14 11:15 screenshot-7.png
+-rw-r--r--@  1 cormacrobinson  staff   20850 Dec 14 11:15 screenshot-8.png
+-rw-r--r--@  1 cormacrobinson  staff   18927 Dec 14 11:15 screenshot-9.png
+===== cokama-price-lists =====
+git status --short | wc -l = 0
+git log @{u}..HEAD --oneline | wc -l = 0
+gh pr checks 1:
+    14 pass
+zip: cokama-price-lists.zip size=189804 sha256=a0733b24b52bfd0b2a88015fa5a263ac55423db3610fade7ecad3cd3f28d9394
+zip_mtime=2026-12-14 11:46:13 GMT last_commit=2026-12-14 11:45:42 GMT mtime_after_commit=yes
+ls -la .wordpress-org/:
+total 10912
+drwxr-xr-x@ 18 cormacrobinson  staff      576 Dec 14 11:11 .
+drwxr-xr-x@ 34 cormacrobinson  staff     1088 Dec 14 11:35 ..
+-rw-r--r--@  1 cormacrobinson  staff  1198397 Dec 14 11:12 contact-sheet.png
+-rw-r--r--@  1 cormacrobinson  staff    69019 Dec 14 11:11 screenshot-1.png
+-rw-r--r--@  1 cormacrobinson  staff   300750 Dec 14 11:11 screenshot-2.png
+-rw-r--r--@  1 cormacrobinson  staff   115040 Dec 14 11:11 screenshot-3.png
+-rw-r--r--@  1 cormacrobinson  staff   183726 Dec 14 11:11 screenshot-4.png
+-rw-r--r--@  1 cormacrobinson  staff    94563 Dec 14 11:11 screenshot-5.png
+-rw-r--r--@  1 cormacrobinson  staff    40769 Dec 14 11:11 screenshot-6.png
+-rw-r--r--@  1 cormacrobinson  staff   299626 Dec 14 11:11 screenshot-7.png
+-rw-r--r--@  1 cormacrobinson  staff   175095 Dec 14 11:11 screenshot-8.png
+-rw-r--r--@  1 cormacrobinson  staff   191311 Dec 14 11:12 theme-bold.png
+-rw-r--r--@  1 cormacrobinson  staff   183726 Dec 14 11:11 theme-clean.png
+-rw-r--r--@  1 cormacrobinson  staff  1045712 Dec 14 11:12 theme-contact-sheet.png
+-rw-r--r--@  1 cormacrobinson  staff   187859 Dec 14 11:12 theme-dark.png
+-rw-r--r--@  1 cormacrobinson  staff   176290 Dec 14 11:12 theme-minimal.png
+-rw-r--r--@  1 cormacrobinson  staff   201177 Dec 14 11:12 theme-soft.png
+-rw-r--r--@  1 cormacrobinson  staff   188921 Dec 14 11:12 theme-striped.png
+```
 
 ## Done gate
 
@@ -231,7 +356,7 @@ PENDING COMMAND OUTPUT (replaced after final push).
 | Readme reviewer-eye read | N/A | shared library, no wordpress.org readme |
 | Zip built, unzipped, verified, size, SHA | N/A | shared library, no release zip |
 | Screenshots taken and looked at | N/A | no UI |
-| PR opened and GitHub CI green | PASS | https://github.com/littlegreenman70/cokama-import-core/pull/1 |
+| PR opened and GitHub CI green | PASS | https://github.com/littlegreenman70/cokama-import-core/pull/1 (gh pr checks 1: 14 pass) |
 
 ### cokama-spreadsheet-tables
 
@@ -249,7 +374,7 @@ PENDING COMMAND OUTPUT (replaced after final push).
 | Readme reviewer-eye read | PASS | no banned phrases, short description under 150 characters |
 | Zip built, unzipped, verified, size, SHA | PASS | 2,061,807 bytes; `6fe3688c...`; single folder, no dev files |
 | Screenshots taken and looked at | PASS | capture log clean for all shots; contact sheet rebuilt |
-| PR opened and GitHub CI green | PENDING | https://github.com/littlegreenman70/cokama-spreadsheet-tables/pull/1 |
+| PR opened and GitHub CI green | PASS | https://github.com/littlegreenman70/cokama-spreadsheet-tables/pull/1 (gh pr checks 1: 14 pass) |
 
 ### cokama-spreadsheet-tables-pro
 
@@ -267,7 +392,7 @@ PENDING COMMAND OUTPUT (replaced after final push).
 | Readme reviewer-eye read | PASS | plain readme, no banned phrases |
 | Zip built, unzipped, verified, size, SHA | PASS | 1,297,435 bytes; `202e043e...`; prefixed namespace check passed |
 | Screenshots taken and looked at | PASS | 8 shots, clean text and no pink licence bar asserted; contact sheet rebuilt |
-| PR opened and GitHub CI green | PENDING | https://github.com/littlegreenman70/cokama-spreadsheet-tables-pro/pull/1 |
+| PR opened and GitHub CI green | PASS | https://github.com/littlegreenman70/cokama-spreadsheet-tables-pro/pull/1 (gh pr checks 1: 14 pass) |
 
 ### cokama-timetables
 
@@ -285,7 +410,7 @@ PENDING COMMAND OUTPUT (replaced after final push).
 | Readme reviewer-eye read | PASS | plain readme |
 | Zip built, unzipped, verified, size, SHA | PASS | 208,142 bytes; `6b6792eb...`; prefixed namespace check passed |
 | Screenshots taken and looked at | PASS | shots 1 to 9 and theme 1 to 6 retaken, clean-text checks pass |
-| PR opened and GitHub CI green | PENDING | https://github.com/littlegreenman70/cokama-timetables/pull/1 |
+| PR opened and GitHub CI green | PASS | https://github.com/littlegreenman70/cokama-timetables/pull/1 (gh pr checks 1: 14 pass) |
 
 ### cokama-stock-ticker
 
@@ -303,7 +428,7 @@ PENDING COMMAND OUTPUT (replaced after final push).
 | Readme reviewer-eye read | PASS | plain readme |
 | Zip built, unzipped, verified, size, SHA | PASS | 190,150 bytes; `cb7897b8...`; prefixed namespace check passed |
 | Screenshots taken and looked at | PASS | up and down examples in Card and Large; shots 4 and 6 cropped with page context |
-| PR opened and GitHub CI green | PENDING | https://github.com/littlegreenman70/cokama-stock-ticker/pull/1 |
+| PR opened and GitHub CI green | PASS | https://github.com/littlegreenman70/cokama-stock-ticker/pull/1 (gh pr checks 1: 14 pass) |
 
 ### cokama-price-lists
 
@@ -321,4 +446,4 @@ PENDING COMMAND OUTPUT (replaced after final push).
 | Readme reviewer-eye read | PASS | reads well, no banned phrases |
 | Zip built, unzipped, verified, size, SHA | PASS | 189,804 bytes; `a0733b24...`; prefixed namespace check passed |
 | Screenshots taken and looked at | PASS | shots 2, 6 and 7 retaken; contact sheets rebuilt |
-| PR opened and GitHub CI green | PENDING | https://github.com/littlegreenman70/cokama-price-lists/pull/1 |
+| PR opened and GitHub CI green | PASS | https://github.com/littlegreenman70/cokama-price-lists/pull/1 (gh pr checks 1: 14 pass) |
