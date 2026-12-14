@@ -5,4 +5,5 @@
 - Done: repository, branch `feature/price-lists-1.2.21`, house rules copied.
 - Done: lists, editor, CSV import, shortcode, block, Elementor widget, demo command.
 - Done: lint, PHP 7.4 compat, PHPStan, unit and integration tests, Playwright, local smoke, screenshots and contact sheets.
-- Next: zip, Plugin Check, the pull request and REPORT-06.md. Pixel review of the screenshots is still open because the image viewer did not return the pixels.
+- Done: zip, Plugin Check, REPORT-06.md, branch push and green branch CI.
+- Left: the pull request was not opened. Screenshot pixels were not seen. Docker smoke is CLOUD.
