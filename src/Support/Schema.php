@@ -178,7 +178,7 @@ final class Schema {
 		$allergens = array_values( array_unique( $allergens ) );
 		sort( $allergens );
 
-		return array(
+		$clean = array(
 			'id'           => $id,
 			'name'         => isset( $item['name'] ) ? sanitize_text_field( (string) $item['name'] ) : '',
 			'description'  => isset( $item['description'] ) ? sanitize_textarea_field( (string) $item['description'] ) : '',
@@ -192,6 +192,16 @@ final class Schema {
 			'allergens'    => $allergens,
 			'hidden'       => ! empty( $item['hidden'] ),
 		);
+
+		/**
+		 * Filter one sanitized item, so add-ons can keep their own item fields.
+		 *
+		 * @param array<string,mixed> $clean Sanitized item.
+		 * @param array<string,mixed> $item  Raw posted item.
+		 */
+		$filtered = apply_filters( 'cokama_pl_item_data', $clean, $item );
+
+		return is_array( $filtered ) ? $filtered : $clean;
 	}
 
 	/**

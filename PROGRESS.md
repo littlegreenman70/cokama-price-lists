@@ -22,3 +22,8 @@
 - Done: `.wordpress-org/` assets built by `bin/build-assets.sh` with assertions; assets contact sheet built; readme review and wordpress.org name check complete.
 - Done: local `/tools/` product pages, overview cards and `/tools/all-access/` added on www.cokama.new; Accessibility Checker 0 problems on all pages; desktop and phone screenshots plus launch contact sheet saved.
 - Done: `launch/LAUNCH-CHECKLIST.md` and `REPORT-08.md` written; zip rebuilt and verified. Docker smoke remains the cloud step.
+
+## Prompt 11
+
+- Done: added generic extension hooks for the Pro add-on (item editor fields, item data filter, import accept/size/preview, shortcode defaults, rendered HTML data argument) and documented them in `docs/hooks.md`.
+- Done: free plugin keeps no offers, supplier feed or print code. WPCS, PHP 7.4 compat, PHPStan and PHPUnit pass; zip rebuilt and freshness check PASS.

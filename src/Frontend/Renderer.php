@@ -40,15 +40,22 @@ final class Renderer {
 	 * @return string
 	 */
 	public function shortcode( $atts ) {
-		$atts = shortcode_atts(
-			array(
-				'id'          => 0,
-				'layout'      => '',
-				'theme'       => '',
-				'columns'     => '',
-				'section'     => '',
-				'show_legend' => '',
-			),
+		$defaults = array(
+			'id'          => 0,
+			'layout'      => '',
+			'theme'       => '',
+			'columns'     => '',
+			'section'     => '',
+			'show_legend' => '',
+		);
+		/**
+		 * Filter the shortcode defaults, so add-ons can accept extra attributes.
+		 *
+		 * @param array<string,mixed> $defaults Shortcode defaults.
+		 */
+		$defaults = apply_filters( 'cokama_pl_shortcode_defaults', $defaults );
+		$atts     = shortcode_atts(
+			is_array( $defaults ) ? $defaults : array(),
 			is_array( $atts ) ? $atts : array(),
 			'cokama_price_list'
 		);
@@ -146,7 +153,15 @@ final class Renderer {
 		echo '</div>';
 
 		$html = (string) ob_get_clean();
-		$html = (string) apply_filters( 'cokama_pl_rendered', $html, $id, $overrides );
+		/**
+		 * Replace or extend the rendered price list.
+		 *
+		 * @param string              $html      Rendered HTML.
+		 * @param int                 $id        List id.
+		 * @param array<string,mixed> $overrides Placement overrides.
+		 * @param array<string,mixed> $data      Sanitized list data.
+		 */
+		$html = (string) apply_filters( 'cokama_pl_rendered', $html, $id, $overrides, $data );
 
 		return $html;
 	}

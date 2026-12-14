@@ -342,6 +342,13 @@ final class Admin {
 		echo '<p><label><input type="checkbox" name="' . esc_attr( $base ) . '[hidden]" value="1"' . checked( ! empty( $item['hidden'] ), true, false ) . ' /> ' . esc_html__( 'Hidden', 'cokama-price-lists' ) . '</label> ';
 		echo '<button type="button" class="button cokama-pl-item-up">' . esc_html__( 'Move item up', 'cokama-price-lists' ) . '</button> ';
 		echo '<button type="button" class="button cokama-pl-item-down">' . esc_html__( 'Move item down', 'cokama-price-lists' ) . '</button></p>';
+		/**
+		 * Print extra fields for one item in the editor.
+		 *
+		 * @param string              $base Field name prefix, already escaped by the add-on.
+		 * @param array<string,mixed> $item Item data.
+		 */
+		do_action( 'cokama_pl_item_fields', $base, $item );
 		echo '</div>';
 	}
 
@@ -384,7 +391,8 @@ final class Admin {
 		echo '<input type="hidden" name="action" value="cokama_pl_import" />';
 		echo '<input type="hidden" name="list_id" value="' . esc_attr( (string) (int) $id ) . '" />';
 		wp_nonce_field( 'cokama_pl_import' );
-		echo '<p><input type="file" name="csv" accept=".csv,text/csv" required /></p>';
+		$accept = (string) apply_filters( 'cokama_pl_import_accept', '.csv,text/csv' );
+		echo '<p><input type="file" name="csv" accept="' . esc_attr( $accept ) . '" required /></p>';
 		submit_button( __( 'Preview import', 'cokama-price-lists' ) );
 		echo '</form>';
 
@@ -614,11 +622,26 @@ final class Admin {
 			);
 			exit;
 		}
-		if ( $size <= 0 || $size > 1048576 ) {
-			wp_die( esc_html__( 'Choose a CSV file smaller than 1 MB.', 'cokama-price-lists' ) );
+		$max_bytes = (int) apply_filters( 'cokama_pl_import_max_bytes', 1048576 );
+		if ( $size <= 0 || $size > $max_bytes ) {
+			wp_die( esc_html( sprintf( /* translators: %d: size in megabytes. */ __( 'Choose a file smaller than %d MB.', 'cokama-price-lists' ), max( 1, (int) ceil( $max_bytes / 1048576 ) ) ) ) );
 		}
-		$bytes  = $this->read_upload( $tmp );
-		$result = ( new CsvImport() )->preview( $bytes, $name );
+		$bytes = $this->read_upload( $tmp );
+		/**
+		 * Handle an uploaded import file before the built-in CSV reader.
+		 *
+		 * Return a preview array with keys ok, error, rows and data, or null to
+		 * let the CSV reader handle the file.
+		 *
+		 * @param array<string,mixed>|null $result Preview result.
+		 * @param string                   $bytes  Uploaded bytes.
+		 * @param string                   $name   File name.
+		 * @param int                      $id     List id.
+		 */
+		$result = apply_filters( 'cokama_pl_import_preview', null, $bytes, $name, $id );
+		if ( ! is_array( $result ) ) {
+			$result = ( new CsvImport() )->preview( $bytes, $name );
+		}
 		if ( empty( $result['ok'] ) ) {
 			wp_die( esc_html( (string) $result['error'] ) );
 		}
