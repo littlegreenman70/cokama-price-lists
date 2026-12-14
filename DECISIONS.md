@@ -12,3 +12,7 @@
 - **Screen and action links add the nonce with `add_query_arg`.** This local WordPress returns `esc_html()` from `wp_nonce_url()`, so a redirect built from that helper arrived with `&amp;` and the editor never opened. The same raw URL is safe in an `href` because the template escapes it.
 - **The tag legend and allergen key list each value once.** Repeating Milk on every drink made the key unreadable.
 - **Elementor page setup clears the element cache.** Elementor keeps rendered HTML, so updating the widget settings without clearing that cache left the front page empty.
+- 2026-12-14: Theme differences are expressed only through shared tokens and a few theme-scoped rules, so all six stay free and identical in name to the family.
+- 2026-12-14: Allergen numbers have a visible muted label and numeric key; screen readers hear the same words as sighted visitors.
+- 2026-12-14: Cards use a stacked name/prices block and `min-height` plus stretch grid rows for equal height; prices keep their middle dot separator.
+- 2026-12-14: Screenshot 2 uses a 1280x900 viewport and screenshot 7 targets the Elementor editor with the widget selected, hiding Elementor's licence bar in capture CSS only.

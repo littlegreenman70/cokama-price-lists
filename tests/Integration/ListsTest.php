@@ -123,6 +123,79 @@ final class ListsTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Allergens are visible words, sorted numerically, with a numeric key.
+	 *
+	 * @return void
+	 */
+	public function test_allergens_are_visible_and_sorted() {
+		$id   = $this->lists->create(
+			'Menu',
+			Schema::sanitize(
+				array(
+					'show_allergens' => true,
+					'sections'       => array(
+						array(
+							'title' => 'Lunch',
+							'items' => array(
+								array(
+									'name'      => 'Toast',
+									'price'     => 3,
+									'allergens' => array( 7, 2 ),
+								),
+								array(
+									'name'      => 'Soup',
+									'price'     => 5,
+									'allergens' => array( 14, 5 ),
+								),
+							),
+						),
+					),
+				)
+			)
+		);
+		$html = ( new Renderer( $this->lists ) )->render( $id );
+
+		$this->assertStringContainsString( '<p class="cokama-pl__item-allergens">Allergens: 2, 7</p>', $html );
+		$this->assertStringContainsString( '<p class="cokama-pl__item-allergens">Allergens: 5, 14</p>', $html );
+		$this->assertStringNotContainsString( 'cokama-pl__vh">Allergens', $html );
+		$this->assertMatchesRegularExpression( '/<li value="5">[^<]+<\/li><li value="7">.*<li value="14">/s', $html );
+	}
+
+	/**
+	 * Cards layout puts the item name on its own line and prices below it.
+	 *
+	 * @return void
+	 */
+	public function test_cards_markup_puts_prices_below_name() {
+		$id   = $this->lists->create(
+			'Hall',
+			Schema::sanitize(
+				array(
+					'layout'   => 'cards',
+					'sections' => array(
+						array(
+							'title' => 'Main hall',
+							'items' => array(
+								array(
+									'name'         => 'Main hall',
+									'price_label'  => 'Half day',
+									'price'        => 80,
+									'price2_label' => 'Full day',
+									'price2'       => 140,
+								),
+							),
+						),
+					),
+				)
+			)
+		);
+		$html = ( new Renderer( $this->lists ) )->render( $id );
+
+		$this->assertStringContainsString( '</span></div><div class="cokama-pl__prices">', $html );
+		$this->assertStringContainsString( 'class="cokama-pl__price-sep" aria-hidden="true">·</span>', $html );
+	}
+
+	/**
 	 * Duplicate copies the list.
 	 */
 	public function test_duplicate_list() {

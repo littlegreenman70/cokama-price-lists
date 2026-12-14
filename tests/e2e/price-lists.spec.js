@@ -133,3 +133,129 @@ test('the Elementor widget renders a price list', async ({ page }) => {
 	await expect(page.locator('.cokama-pl').first()).toBeVisible();
 	await expect(page.locator('.cokama-pl').first()).toContainText('Porridge with berries');
 });
+
+test('every theme differs from Clean in at least two computed style aspects', async ({ page }) => {
+	const ids = demoIds();
+	const themes = ['clean', 'minimal', 'striped', 'bold', 'dark', 'soft'];
+	const blocks = themes.map((theme) => {
+		return '<!-- wp:html --><div class="theme-check" data-theme="' + theme + '"><!-- /wp:html -->' +
+			'[cokama_price_list id="' + ids.cafe + '" layout="menu" theme="' + theme + '"]' +
+			'<!-- wp:html --></div><!-- /wp:html -->';
+	}).join('');
+	const existing = wp(['post', 'list', '--post_type=page', '--name=cokama-price-list-theme-check', '--field=ID', '--format=ids']);
+	const pageId = existing || wp(['post', 'create', '--post_type=page', '--post_title=Price list themes', '--post_name=cokama-price-list-theme-check', '--post_status=publish', '--post_content=' + blocks, '--porcelain']);
+	if (existing) {
+		wp(['post', 'update', pageId, '--post_content=' + blocks]);
+	}
+
+	await page.goto('/?page_id=' + pageId);
+	await page.locator('.theme-check .cokama-pl').first().waitFor();
+	const styles = await page.evaluate(() => {
+		const out = {};
+		document.querySelectorAll('.theme-check').forEach((wrap) => {
+			const root = wrap.querySelector('.cokama-pl');
+			const second = root.querySelector('.cokama-pl__item:nth-child(2)');
+			const heading = root.querySelector('.cokama-pl__heading');
+			const section = root.querySelector('.cokama-pl__section');
+			const badge = root.querySelector('.cokama-pl__tag');
+			const cs = (el) => window.getComputedStyle(el);
+			out[wrap.dataset.theme] = {
+				altBg: second ? cs(second).backgroundColor : '',
+				headingBg: heading ? cs(heading).backgroundColor : '',
+				sectionRadius: section ? cs(section).borderRadius : '',
+				sectionShadow: section ? cs(section).boxShadow : '',
+				badgeBg: badge ? cs(badge).backgroundColor : ''
+			};
+		});
+		return out;
+	});
+	console.log('THEME STYLES ' + JSON.stringify(styles));
+	const clean = styles.clean;
+	for (const theme of themes.filter((id) => id !== 'clean')) {
+		const current = styles[theme];
+		const diffs = [];
+		if (current.altBg !== clean.altBg) diffs.push('altBg');
+		if (current.headingBg !== clean.headingBg) diffs.push('headingBg');
+		if (current.sectionRadius !== clean.sectionRadius || current.sectionShadow !== clean.sectionShadow) diffs.push('sectionRadius/boxShadow');
+		if (current.badgeBg !== clean.badgeBg) diffs.push('badgeBg');
+		console.log('THEME DIFF ' + theme + ' vs clean: ' + diffs.join(', '));
+		expect(diffs.length, theme + ' differs from clean in ' + diffs.join(', ')).toBeGreaterThanOrEqual(2);
+	}
+});
+
+test('allergens are visible, sorted and the key is numeric', async ({ page }) => {
+	const ids = demoIds();
+	const allergenContent = '<!-- wp:html -->[cokama_price_list id="' + ids.cafe + '" layout="menu"]<!-- /wp:html -->';
+	const existingAllergenPage = wp(['post', 'list', '--post_type=page', '--name=cokama-price-list-allergens', '--field=ID', '--format=ids']);
+	const allergenPageId = existingAllergenPage || wp(['post', 'create', '--post_type=page', '--post_title=Allergen check', '--post_name=cokama-price-list-allergens', '--post_status=publish', '--post_content=' + allergenContent, '--porcelain']);
+	if (existingAllergenPage) {
+		wp(['post', 'update', allergenPageId, '--post_content=' + allergenContent]);
+	}
+	await page.goto('/?page_id=' + allergenPageId);
+	await page.locator('.cokama-pl').first().waitFor();
+	await expect(page.locator('.cokama-pl__item-allergens').filter({ hasText: 'Allergens: 2, 7' }).first()).toBeVisible();
+	const details = await page.evaluate(() => {
+		const items = Array.from(document.querySelectorAll('.cokama-pl__item-allergens')).map((el) => {
+			const style = window.getComputedStyle(el);
+			const box = el.getBoundingClientRect();
+			return { text: el.textContent.trim(), visible: box.width > 0 && box.height > 0 && style.display !== 'none', fontSize: style.fontSize, color: style.color };
+		});
+		const key = Array.from(document.querySelectorAll('.cokama-pl__allergen-key li')).map((li) => ({ value: Number(li.value), text: li.textContent.trim(), fontSize: window.getComputedStyle(li).fontSize }));
+		return { items, key };
+	});
+	console.log('ALLERGENS ' + JSON.stringify(details));
+	expect(details.items.length).toBeGreaterThan(0);
+	for (const item of details.items) {
+		expect(item.visible).toBeTruthy();
+		expect(item.text).toMatch(/^Allergens: \d+(, \d+)*$/);
+	}
+	const values = details.key.map((row) => row.value);
+	expect(values).toEqual(values.slice().sort((a, b) => a - b));
+	expect(values).toEqual([2, 5, 7]);
+});
+
+test('cards layout puts the name on its own line, prices below and equal height cards', async ({ page }) => {
+	const ids = demoIds();
+	const existingCards = wp(['post', 'list', '--post_type=page', '--name=room-hire', '--field=ID', '--format=ids']);
+	const cardsContent = '<!-- wp:html -->[cokama_price_list id="' + ids.hall + '" layout="cards"]<!-- /wp:html -->';
+	const cardsId = existingCards || wp(['post', 'create', '--post_type=page', '--post_title=Room hire', '--post_name=room-hire', '--post_status=publish', '--post_content=' + cardsContent, '--porcelain']);
+	if (existingCards) {
+		wp(['post', 'update', cardsId, '--post_content=' + cardsContent]);
+	}
+	await page.goto('/?page_id=' + cardsId);
+	await page.locator('.cokama-pl--layout-cards').first().waitFor();
+
+	const layout = await page.evaluate(() => {
+		return Array.from(document.querySelectorAll('.cokama-pl--layout-cards .cokama-pl__item')).map((item) => {
+			const name = item.querySelector('.cokama-pl__name');
+			const prices = item.querySelector('.cokama-pl__prices');
+			const ns = window.getComputedStyle(name);
+			const ps = window.getComputedStyle(prices);
+			const cs = window.getComputedStyle(item);
+			return {
+				text: prices.textContent.replace(/\s+/g, ' ').trim(),
+				nameY: name.getBoundingClientRect().y,
+				nameBottom: name.getBoundingClientRect().bottom,
+				pricesY: prices.getBoundingClientRect().y,
+				nameDisplay: ns.display,
+				pricesDisplay: ps.display,
+				height: Math.round(item.getBoundingClientRect().height),
+				background: cs.backgroundColor,
+				borderWidth: cs.borderTopWidth,
+				radius: cs.borderTopLeftRadius
+			};
+		});
+	});
+	console.log('CARDS ' + JSON.stringify(layout));
+	expect(layout.length).toBe(3);
+	for (const card of layout) {
+		expect(card.pricesY).toBeGreaterThanOrEqual(card.nameBottom - 1);
+		expect(card.text).toMatch(/^Half day €[\d.]+ · Full day €[\d.]+$/);
+		expect(card.background).not.toBe('rgba(0, 0, 0, 0)');
+		expect(parseFloat(card.borderWidth)).toBeGreaterThan(0);
+		expect(parseFloat(card.radius)).toBeGreaterThan(0);
+	}
+	expect(layout.map((card) => card.text)).toEqual(['Half day €80.00 · Full day €140.00', 'Half day €35.00 · Full day €60.00', 'Half day €40.00 · Full day €70.00']);
+	const heights = layout.map((card) => card.height);
+	expect(Math.max.apply(null, heights) - Math.min.apply(null, heights)).toBeLessThanOrEqual(2);
+});

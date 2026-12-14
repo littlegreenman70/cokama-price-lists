@@ -118,7 +118,8 @@ final class Renderer {
 		}
 
 		$used_tags      = array_values( array_unique( $used_tags ) );
-		$used_allergens = array_values( array_unique( $used_allergens ) );
+		$used_allergens = array_values( array_unique( array_map( 'intval', $used_allergens ) ) );
+		sort( $used_allergens, SORT_NUMERIC );
 
 		if ( $show_legend && ! empty( $used_tags ) ) {
 			echo '<div class="cokama-pl__legend">';
@@ -187,18 +188,29 @@ final class Renderer {
 	 * @return void
 	 */
 	private function item( array $item, $layout, array $rules, array &$used_tags, array &$used_allergens ) {
+		$has_second = '' !== (string) $item['price2_label'] || (float) $item['price2'] > 0 || 'poa' === (string) $item['price2_kind'];
+
 		echo '<li class="cokama-pl__item">';
 		echo '<div class="cokama-pl__row">';
 		echo '<span class="cokama-pl__name">' . esc_html( (string) $item['name'] ) . '</span>';
 		if ( 'menu' === $layout ) {
 			echo '<span class="cokama-pl__leader" aria-hidden="true"></span>';
+			echo '<span class="cokama-pl__prices">';
+			$this->price_html( $item, 'price', isset( $item['price_label'] ) ? (string) $item['price_label'] : '', $rules );
+			if ( $has_second ) {
+				$this->price_html( $item, 'price2', (string) $item['price2_label'], $rules );
+			}
+			echo '</span></div>';
+		} else {
+			echo '</div>';
+			echo '<div class="cokama-pl__prices">';
+			$this->price_html( $item, 'price', isset( $item['price_label'] ) ? (string) $item['price_label'] : '', $rules );
+			if ( $has_second ) {
+				echo ' <span class="cokama-pl__price-sep" aria-hidden="true">·</span> ';
+				$this->price_html( $item, 'price2', (string) $item['price2_label'], $rules );
+			}
+			echo '</div>';
 		}
-		echo '<span class="cokama-pl__prices">';
-		$this->price_html( $item, 'price', isset( $item['price_label'] ) ? (string) $item['price_label'] : '', $rules );
-		if ( '' !== (string) $item['price2_label'] || (float) $item['price2'] > 0 || 'poa' === (string) $item['price2_kind'] ) {
-			$this->price_html( $item, 'price2', (string) $item['price2_label'], $rules );
-		}
-		echo '</span></div>';
 
 		if ( '' !== (string) $item['description'] ) {
 			echo '<p class="cokama-pl__desc">' . esc_html( (string) $item['description'] ) . '</p>';
@@ -214,9 +226,11 @@ final class Renderer {
 			echo '</ul>';
 		}
 
-		$allergens = isset( $item['allergens'] ) && is_array( $item['allergens'] ) ? $item['allergens'] : array();
+		$allergens = isset( $item['allergens'] ) && is_array( $item['allergens'] ) ? array_map( 'intval', $item['allergens'] ) : array();
 		if ( ! empty( $allergens ) ) {
-			echo '<p class="cokama-pl__item-allergens"><span class="cokama-pl__vh">' . esc_html__( 'Allergens:', 'cokama-price-lists' ) . '</span> ';
+			$allergens = array_values( array_unique( $allergens ) );
+			sort( $allergens, SORT_NUMERIC );
+			echo '<p class="cokama-pl__item-allergens">' . esc_html__( 'Allergens:', 'cokama-price-lists' ) . ' ';
 			echo esc_html( implode( ', ', array_map( 'strval', $allergens ) ) );
 			echo '</p>';
 			foreach ( $allergens as $number ) {

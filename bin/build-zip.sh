@@ -66,6 +66,8 @@ if find "${STAGE}" -iname '*phpspreadsheet*' | grep -q .; then
 	exit 1
 fi
 
+php "${ROOT}/bin/check-prefixed-namespace.php" "${STAGE}/vendor-prefixed" 'Cokama\PriceLists\Vendor' 'Cokama_PriceLists_Vendor_' >&2
+
 rm -f "${OUT}"
 find "${TMP}" -exec touch -t 202001010000 {} +
 
