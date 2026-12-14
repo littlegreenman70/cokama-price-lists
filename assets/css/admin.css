@@ -1,0 +1,38 @@
+.cokama-pl-empty {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	padding: 1.5rem;
+	max-width: 40rem;
+}
+
+.cokama-pl-section,
+.cokama-pl-item {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	padding: 0.75rem 1rem;
+	margin: 0 0 0.75rem;
+}
+
+.cokama-pl-preview {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	padding: 1rem;
+	margin: 0.5rem 0 1rem;
+}
+
+.cokama-pl-preview.is-tablet {
+	max-width: 768px;
+}
+
+.cokama-pl-preview.is-phone {
+	max-width: 390px;
+}
+
+.cokama-pl-code {
+	display: inline-block;
+	max-width: 18rem;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	vertical-align: middle;
+}
