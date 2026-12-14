@@ -6,7 +6,7 @@
 2. Cokama Price Lists 1.2.21 is a free plugin for menus and price lists. A site owner adds sections and items, or imports a CSV, then shows the list with a shortcode, a block or an Elementor widget.
 3. To try it on www.cokama.new, open Cokama Tools > Price Lists, press Add price list, or run `wp cokama-pl demo`. The demo creates Harbour Café menu and Room hire.
 4. The zip is `~/Downloads/cokama-price-lists.zip`. Docker smoke is still for Claude.
-5. Left: open the Price Lists pull request, because this run's pull-request tool looked up Homebrew/brew and refused. The branch is pushed and its CI is green. A person still needs to look at the screenshots. This model could not see the pixels.
+5. Left: a person still needs to look at the screenshots. The Read tool on this iMac returned no pixels for `screenshot-1.png`, `contact-sheet.png` and `theme-contact-sheet.png`. Docker smoke stays with Claude.
 
 ## Part A proof
 
@@ -79,7 +79,7 @@ No count was above 0. The existing image files were not rewritten in this pass.
 
 Branch `feature/price-lists-1.2.21`, commit after the plugin build `20fd0ac`. Pushed. Branch CI run https://github.com/littlegreenman70/cokama-price-lists/actions/runs/49256604302 concluded success: lint, compat, PHPStan, suppressions, and PHPUnit on PHP 7.4, 8.0, 8.1, 8.2, 8.3 and 8.4.
 
-Pull request: not opened. `ManagePullRequest` refused because it resolved this workspace to Homebrew/brew, where the Cursor GitHub app is not installed. No `gh pr create` was used after that refusal.
+Pull request: https://github.com/littlegreenman70/cokama-price-lists/pull/1. Opened with `gh pr create`. `gh pr checks 1 --watch` finished with every listed check passing. The pull-request run is https://github.com/littlegreenman70/cokama-price-lists/actions/runs/49257512793. Lint and PHPUnit on PHP 7.4 through 8.4 each passed on the push run and the pull-request run.
 
 ### Local gates
 
@@ -108,7 +108,7 @@ Capture printed, for screenshot-1 through screenshot-8 and the six theme shots, 
 9. `theme-clean.png` through `theme-soft.png`: the café menu in each shared theme.
 10. `contact-sheet.png` and `theme-contact-sheet.png` caption each file name.
 
-Pixel look: NOT RUN. The image reader returned no pixels. Contact sheets are at `/opt/homebrew/var/www/cokama-import-tools/cokama-price-lists/.wordpress-org/contact-sheet.png` and `/opt/homebrew/var/www/cokama-import-tools/cokama-price-lists/.wordpress-org/theme-contact-sheet.png`.
+Pixel look: NOT RUN. On this iMac the Read tool was asked for `/opt/homebrew/var/www/cokama-import-tools/cokama-price-lists/.wordpress-org/screenshot-1.png`, `contact-sheet.png` and `theme-contact-sheet.png`. Each reply said the image was omitted and the pixels were not sent. Those two contact sheets are still in `.wordpress-org/`. No pixel description is claimed.
 
 ### Zip
 
@@ -199,6 +199,6 @@ Docker smoke is CLOUD for every plugin. Core has no plugin zip, Plugin Check or 
 | Zip | PASS | 189044 bytes, SHA `741bd87840cd31a7c5309a6e4cffafb2ff5540f876a371dcadede9b2a85558af` |
 | Screenshots taken | PASS | 8 shots, 6 themes, both contact sheets, DOM counts 0 |
 | Screenshots looked at | NOT RUN | image pixels were not returned |
-| PR opened and CI green | FAIL | branch CI green; pull request not opened because the PR tool targeted Homebrew/brew |
+| PR opened and CI green | PASS | https://github.com/littlegreenman70/cokama-price-lists/pull/1. `gh pr checks 1 --watch` exit 0. Every listed check pass. |
 
 Nothing was merged. Nothing went to wordpress.org or SVN. No live site was changed.
