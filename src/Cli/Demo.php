@@ -151,7 +151,7 @@ final class Demo {
 	private function hall() {
 		$data             = Schema::blank();
 		$data['layout']   = 'cards';
-		$data['columns']  = 3;
+		$data['columns']  = 2;
 		$data['sections'] = array(
 			array(
 				'title' => 'Main hall',

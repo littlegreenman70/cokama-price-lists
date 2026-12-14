@@ -14,7 +14,10 @@ const OUT = path.join(__dirname, '..', '..', '.wordpress-org');
 const AUTH = path.join(__dirname, '.auth', 'state.json');
 
 const FORBIDDEN = [
-	'[class*="cmplz"]',
+	'#cmplz-cookiebanner-container',
+	'#cmplz-manage-consent',
+	'.cmplz-cookiebanner',
+	'.cmplz-manage-consent',
 	'.e-notice',
 	'#e-admin-top-bar .e-admin-top-bar__notice',
 	'.notice:not(.cokama-notice)',
@@ -27,7 +30,7 @@ const FORBIDDEN = [
 ];
 
 const CAPTURE_CSS = [
-	'[class*="cmplz"]{display:none!important}',
+	'#cmplz-cookiebanner-container,#cmplz-manage-consent,.cmplz-cookiebanner,.cmplz-manage-consent{display:none!important}',
 	'.e-notice,.e-notice-bar{display:none!important}',
 	'#e-admin-top-bar .e-admin-top-bar__notice{display:none!important}',
 	'.notice:not(.cokama-notice){display:none!important}',
@@ -37,6 +40,14 @@ const CAPTURE_CSS = [
 ].join('\n');
 
 fs.mkdirSync(OUT, { recursive: true });
+
+function pngSize(file) {
+	const buffer = fs.readFileSync(file);
+	if (buffer.length < 24 || buffer.toString('ascii', 1, 4) !== 'PNG') {
+		throw new Error('Not a PNG: ' + file);
+	}
+	return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+}
 
 function wp(args) {
 	return execFileSync('wp', args.concat(['--allow-root']), { cwd: WP, encoding: 'utf8' }).trim();
@@ -54,17 +65,20 @@ async function assertClean(page, allowed = []) {
 		});
 	}, FORBIDDEN);
 
-	counts.forEach((row) => {
-		console.log('DOM ' + row.selector + ' visible=' + row.visible);
-	});
-
 	const dirty = counts.filter((row) => row.visible > 0);
 	if (dirty.length) {
 		throw new Error('Notice visible: ' + dirty.map((row) => row.selector).join(' | '));
 	}
 
-	const overlays = await page.evaluate((allow) => {
-		const found = [];
+	const foreign = await page.evaluate((allow) => {
+		const visible = (node) => {
+			const style = window.getComputedStyle(node);
+			const box = node.getBoundingClientRect();
+			return style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) !== 0 && box.width > 0 && box.height > 0;
+		};
+		const overlaps = (a, b) => !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+		const roots = Array.from(document.querySelectorAll('.cokama-pl'));
+		const overlays = [];
 		document.querySelectorAll('body *').forEach((node) => {
 			const style = window.getComputedStyle(node);
 			if (style.position !== 'fixed' && style.position !== 'sticky') {
@@ -76,19 +90,57 @@ async function assertClean(page, allowed = []) {
 			if (allow.some((selector) => node.matches(selector))) {
 				return;
 			}
-			const rect = node.getBoundingClientRect();
-			if (rect.width * rect.height > 2500 && style.display !== 'none' && style.visibility !== 'hidden') {
-				found.push(node.className || node.tagName);
+			if (!visible(node)) {
+				return;
 			}
+			const rect = node.getBoundingClientRect();
+			if (rect.width * rect.height < 2500) {
+				return;
+			}
+			if (roots.length && !roots.some((root) => overlaps(rect, root.getBoundingClientRect()))) {
+				return;
+			}
+			overlays.push(node.tagName + '#' + node.id + '.' + node.className);
 		});
-		return found;
+		const badText = [];
+		const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+		let textNode;
+		while ((textNode = walker.nextNode())) {
+			const text = (textNode.nodeValue || '').trim();
+			const parent = textNode.parentElement;
+			if (!text || !parent || !visible(parent) || parent.closest('.cokama-pl, #wpadminbar, #adminmenu, #adminmenuwrap, #elementor-panel')) {
+				continue;
+			}
+			if (!/\b(accept|cookie)\b/i.test(text)) {
+				continue;
+			}
+			const box = parent.getBoundingClientRect();
+			let fixed = false;
+			let cursor = parent;
+			while (cursor && cursor !== document.body) {
+				const cs = window.getComputedStyle(cursor);
+				if (cs.position === 'fixed' || cs.position === 'sticky') {
+					fixed = true;
+					break;
+				}
+				cursor = cursor.parentElement;
+			}
+			const inPlugin = roots.some((root) => overlaps(box, root.getBoundingClientRect()));
+			if (roots.length && !fixed && !inPlugin) {
+				continue;
+			}
+			badText.push(text.slice(0, 140));
+		}
+		return { overlays, badText };
 	}, allowed);
 
-	if (overlays.length) {
-		throw new Error('Floating element overlay: ' + overlays.join(' | '));
+	if (foreign.overlays.length) {
+		throw new Error('Floating element overlay: ' + foreign.overlays.join(' | '));
+	}
+	if (foreign.badText.length) {
+		throw new Error('Cookie or accept text outside the plugin: ' + foreign.badText.join(' | '));
 	}
 }
-
 
 async function assertNoUnwantedContent(page) {
 	const problems = await page.evaluate(() => {
@@ -148,7 +200,30 @@ async function shot(page, filename, options = {}) {
 	await assertClean(page, allow);
 	await assertNoUnwantedContent(page);
 	if (selector) {
+		const clipped = await page.locator(selector).first().evaluate((root) => {
+			const rr = root.getBoundingClientRect();
+			const bad = [];
+			root.querySelectorAll('.cokama-pl__allergen-key li, .cokama-pl__item, .cokama-pl__legend, .cokama-pl__allergens').forEach((node) => {
+				const r = node.getBoundingClientRect();
+				if (r.left < rr.left - 1 || r.right > rr.right + 1 || r.top < rr.top - 1 || r.bottom > rr.bottom + 1) {
+					bad.push(node.textContent.trim().slice(0, 60));
+				}
+			});
+			return bad;
+		});
+		if (clipped.length) {
+			throw new Error('Content is clipped outside the list: ' + clipped.join(' | '));
+		}
+		const box = await page.locator(selector).first().boundingBox();
 		await page.locator(selector).first().screenshot({ path: path.join(OUT, filename) });
+		const size = pngSize(path.join(OUT, filename));
+		const dpr = await page.evaluate(() => window.devicePixelRatio || 1);
+		const expectedWidth = Math.floor(box.width * dpr) - 1;
+		const expectedHeight = Math.floor(box.height * dpr) - 1;
+		if (box.x < -1 || size.width < expectedWidth || size.height < expectedHeight) {
+			throw new Error('Whole list is not inside the image for ' + filename + ': image ' + size.width + 'x' + size.height + ' expected at least ' + expectedWidth + 'x' + expectedHeight);
+		}
+		console.log('ASSERT ' + filename + ' whole list inside image ' + size.width + 'x' + size.height);
 	} else {
 		await page.screenshot({ path: path.join(OUT, filename), fullPage });
 	}
@@ -160,25 +235,59 @@ async function shotBottom(page, filename) {
 	await page.waitForTimeout(300);
 	await assertClean(page);
 	await assertNoUnwantedContent(page);
-	const clip = await page.evaluate(() => {
+	const plan = await page.evaluate(() => {
 		const root = document.querySelector('.cokama-pl');
-		const legend = document.querySelector('.cokama-pl__legend');
-		const allergens = document.querySelector('.cokama-pl__allergens');
-		const first = legend || allergens;
+		const items = Array.from(root.querySelectorAll('.cokama-pl__item'));
+		const lastTwo = items.slice(-2);
+		const legend = root.querySelector('.cokama-pl__legend');
+		const allergens = root.querySelector('.cokama-pl__allergens');
+		const key = root.querySelector('.cokama-pl__allergen-key');
+		const keyItems = key ? Array.from(key.querySelectorAll('li')) : [];
 		const rr = root.getBoundingClientRect();
-		const fr = first.getBoundingClientRect();
-		const top = Math.max(0, fr.top + window.scrollY - 50);
-		const bottom = rr.bottom + window.scrollY + 24;
+		const first = lastTwo[0] || legend || allergens || root;
+		const firstRect = first.getBoundingClientRect();
+		const bottomRect = (allergens || legend || root).getBoundingClientRect();
+		const top = Math.max(0, firstRect.top + window.scrollY - 24);
 		const left = Math.max(0, rr.left - 24);
-		return { x: left, y: top, width: Math.min(window.innerWidth, rr.width + 48), height: bottom - top };
+		const right = Math.min(document.documentElement.scrollWidth, rr.right + 24);
+		const bottom = Math.min(document.documentElement.scrollHeight, Math.max(rr.bottom, bottomRect.bottom) + window.scrollY + 24);
+		const clip = { x: left, y: top, width: right - left, height: bottom - top };
+		const inside = (rect) => rect.left >= clip.x - 1 && rect.right <= clip.x + clip.width + 1 && rect.top + window.scrollY >= clip.y - 1 && rect.bottom + window.scrollY <= clip.y + clip.height + 1;
+		const mustFit = [];
+		lastTwo.forEach((item) => mustFit.push({ label: 'item:' + item.querySelector('.cokama-pl__name').textContent.trim(), rect: item.getBoundingClientRect() }));
+		if (legend) mustFit.push({ label: 'legend', rect: legend.getBoundingClientRect() });
+		if (allergens) mustFit.push({ label: 'allergens', rect: allergens.getBoundingClientRect() });
+		keyItems.forEach((li) => mustFit.push({ label: 'allergen:' + li.textContent.trim(), rect: li.getBoundingClientRect() }));
+		return {
+			clip,
+			itemCount: items.length,
+			lastTwo: lastTwo.map((item) => item.querySelector('.cokama-pl__name').textContent.trim()),
+			keyOrder: keyItems.map((li) => ({ text: li.textContent.trim(), value: li.getAttribute('value'), top: li.getBoundingClientRect().top })),
+			missing: mustFit.filter((entry) => !inside(entry.rect)).map((entry) => entry.label),
+			hasLegend: !!legend,
+			hasAllergens: !!allergens,
+			hasKey: keyItems.length > 0
+		};
 	});
-	const hasLegend = await page.locator('.cokama-pl__legend').count();
-	const hasKey = await page.locator('.cokama-pl__allergen-key li').count();
-	if (!hasLegend || !hasKey) {
-		throw new Error('Legend or allergen key missing for shot 6');
+	if (!plan.hasLegend || !plan.hasAllergens || !plan.hasKey || plan.itemCount < 2) {
+		throw new Error('Shot 6 is missing the last two items, tag legend or allergen key: ' + JSON.stringify(plan));
 	}
-	console.log('ASSERT shot 6 legend=' + hasLegend + ' allergen keys=' + hasKey + ' clip=' + Math.round(clip.width) + 'x' + Math.round(clip.height));
-	await page.screenshot({ path: path.join(OUT, filename), fullPage: true, clip });
+	const tops = plan.keyOrder.map((row) => row.top);
+	for (let i = 1; i < tops.length; i += 1) {
+		if (tops[i] <= tops[i - 1] + 1) {
+			throw new Error('Allergen key is not read in a single top-to-bottom order: ' + JSON.stringify(plan.keyOrder));
+		}
+	}
+	const expectedKeys = ['2', '5', '7'];
+	const actualKeys = plan.keyOrder.map((row) => row.value);
+	if (actualKeys.join(',') !== expectedKeys.join(',')) {
+		throw new Error('Allergen key order is ' + actualKeys.join(',') + ', expected ' + expectedKeys.join(','));
+	}
+	if (plan.missing.length) {
+		throw new Error('Shot 6 clip cuts off: ' + plan.missing.join(' | '));
+	}
+	console.log('ASSERT shot 6 lastTwo=' + JSON.stringify(plan.lastTwo) + ' legend=' + plan.hasLegend + ' allergens=' + plan.hasAllergens + ' keys=' + plan.keyOrder.map((row) => row.value + '.' + row.text).join(', ') + ' clip=' + Math.round(plan.clip.width) + 'x' + Math.round(plan.clip.height));
+	await page.screenshot({ path: path.join(OUT, filename), fullPage: true, clip: plan.clip });
 	console.log('Saved ' + filename);
 }
 
@@ -294,6 +403,36 @@ async function signIn(browser, viewport) {
 			throw new Error('Price List widget is not selected in Elementor panel');
 		}
 		console.log('ASSERT shot 7 Elementor panel shows selected Cokama Price List widget');
+		const editorStyles = await widget.evaluate((root) => {
+			const heading = root.querySelector('.cokama-pl__heading');
+			const list = root.querySelector('.cokama-pl__items');
+			const row = root.querySelector('.cokama-pl__row');
+			const name = root.querySelector('.cokama-pl__name');
+			const hs = heading ? window.getComputedStyle(heading) : null;
+			const ls = list ? window.getComputedStyle(list) : null;
+			const rs = row ? window.getComputedStyle(row) : null;
+			const ns = name ? window.getComputedStyle(name) : null;
+			return {
+				rootStylesheet: Array.from(document.styleSheets).some((sheet) => {
+					try {
+						return Array.from(sheet.cssRules).some((rule) => String(rule.cssText).indexOf('.cokama-pl') !== -1);
+					} catch (error) {
+						return false;
+					}
+				}),
+				rootBackground: window.getComputedStyle(root).backgroundColor,
+				rootPadding: window.getComputedStyle(root).paddingTop,
+				headingBorderWidth: hs ? parseFloat(hs.borderBottomWidth) : 0,
+				headingBorderStyle: hs ? hs.borderBottomStyle : '',
+				listStyle: ls ? ls.listStyleType : '',
+				rowDisplay: rs ? rs.display : '',
+				nameWeight: ns ? Number(ns.fontWeight) : 0
+			};
+		});
+		if (parseFloat(editorStyles.rootPadding) < 8 || editorStyles.rootBackground === 'rgba(0, 0, 0, 0)' || editorStyles.headingBorderWidth < 1 || editorStyles.listStyle !== 'none' || editorStyles.rowDisplay !== 'flex' || editorStyles.nameWeight < 600) {
+			throw new Error('Elementor preview widget is unstyled: ' + JSON.stringify(editorStyles));
+		}
+		console.log('ASSERT shot 7 Elementor preview computed styles ' + JSON.stringify(editorStyles));
 		await shot(page, 'screenshot-7.png', { fullPage: false, allow: ['.MuiAppBar-root', '#elementor-navigator', '.pcr-app', '[class*="elementor"]'] });
 
 		const phone = await signIn(browser, { width: 390, height: 844 });

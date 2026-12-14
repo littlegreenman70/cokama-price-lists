@@ -7,6 +7,8 @@
 
 namespace Cokama\PriceLists\Elementor;
 
+use Cokama\PriceLists\Frontend\Assets;
+
 /**
  * Registers the widget only when Elementor is loaded.
  */
@@ -29,6 +31,16 @@ final class Elementor {
 	public function hooks() {
 		add_action( 'elementor/widgets/register', array( $this, 'register' ) );
 		add_action( 'elementor/elements/categories_registered', array( $this, 'category' ) );
+		add_action( 'elementor/preview/enqueue_styles', array( $this, 'preview_styles' ) );
+	}
+
+	/**
+	 * Load the front-end stylesheet inside the Elementor preview iframe.
+	 *
+	 * @return void
+	 */
+	public function preview_styles() {
+		Assets::enqueue();
 	}
 
 	/**

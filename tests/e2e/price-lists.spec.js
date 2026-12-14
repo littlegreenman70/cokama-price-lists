@@ -101,6 +101,47 @@ test('shortcode renders both layouts and the phone view wraps', async ({ page })
 	await expect(page.locator('.pl-menu')).toContainText('Porridge with berries');
 	await expect(page.locator('.pl-cards .cokama-pl--layout-cards')).toBeVisible();
 	await expect(page.locator('.pl-cards')).toContainText('Main hall');
+	await expect(page.locator('.pl-cards .cokama-pl')).toHaveClass(/cokama-pl--cols-2/);
+
+	const cards = await page.evaluate(() => {
+		const root = document.querySelector('.pl-cards .cokama-pl');
+		const section = root.querySelector('.cokama-pl__section');
+		const list = section.querySelector('.cokama-pl__items');
+		const item = list.querySelector('.cokama-pl__item');
+		const prices = Array.from(root.querySelectorAll('.cokama-pl__price'));
+		return {
+			sectionWidth: section.getBoundingClientRect().width,
+			listWidth: list.getBoundingClientRect().width,
+			itemWidth: item.getBoundingClientRect().width,
+			priceWhiteSpace: prices.map((price) => window.getComputedStyle(price).whiteSpace),
+			priceTexts: prices.map((price) => price.textContent.trim())
+		};
+	});
+	expect(cards.priceTexts).toContain('Half day €80.00');
+	expect(cards.priceTexts).toContain('Full day €140.00');
+	expect(cards.priceWhiteSpace.every((value) => value === 'nowrap')).toBe(true);
+	expect(cards.itemWidth).toBeGreaterThanOrEqual(cards.listWidth - 2);
+	expect(cards.listWidth).toBeGreaterThanOrEqual(cards.sectionWidth - 2);
+
+	const allergenKey = await page.evaluate(() => {
+		const root = document.querySelector('.pl-menu .cokama-pl');
+		const rr = root.getBoundingClientRect();
+		const items = Array.from(root.querySelectorAll('.cokama-pl__allergen-key li'));
+		return items.map((li) => {
+			const r = li.getBoundingClientRect();
+			return {
+				value: li.getAttribute('value'),
+				text: li.textContent.trim(),
+				top: r.top,
+				inside: r.top >= rr.top - 1 && r.bottom <= rr.bottom + 1 && r.left >= rr.left - 1 && r.right <= rr.right + 1
+			};
+		});
+	});
+	expect(allergenKey.map((row) => row.value)).toEqual(['2', '5', '7']);
+	expect(allergenKey.map((row) => row.text)).toEqual(['Cereals containing gluten', 'Fish', 'Milk']);
+	expect(allergenKey.every((row) => row.inside)).toBe(true);
+	expect(allergenKey[1].top).toBeGreaterThan(allergenKey[0].top);
+	expect(allergenKey[2].top).toBeGreaterThan(allergenKey[1].top);
 
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.goto('/?page_id=' + pageId);
@@ -132,6 +173,34 @@ test('the Elementor widget renders a price list', async ({ page }) => {
 	await page.goto('/?page_id=' + elementorId);
 	await expect(page.locator('.cokama-pl').first()).toBeVisible();
 	await expect(page.locator('.cokama-pl').first()).toContainText('Porridge with berries');
+
+	await page.goto('/wp-admin/post.php?post=' + elementorId + '&action=elementor');
+	await page.locator('#elementor-panel').waitFor({ timeout: 60000 });
+	const frame = page.frameLocator('#elementor-preview-iframe');
+	const widget = frame.locator('.elementor-widget-cokama-price-list .cokama-pl, .cokama-pl').first();
+	await widget.waitFor({ timeout: 30000 });
+	const editorStyles = await widget.evaluate((root) => {
+		const heading = root.querySelector('.cokama-pl__heading');
+		const list = root.querySelector('.cokama-pl__items');
+		const row = root.querySelector('.cokama-pl__row');
+		const name = root.querySelector('.cokama-pl__name');
+		return {
+			rootPadding: parseFloat(window.getComputedStyle(root).paddingTop),
+			rootBackground: window.getComputedStyle(root).backgroundColor,
+			headingBorderWidth: heading ? parseFloat(window.getComputedStyle(heading).borderBottomWidth) : 0,
+			headingBorderStyle: heading ? window.getComputedStyle(heading).borderBottomStyle : '',
+			listStyle: list ? window.getComputedStyle(list).listStyleType : '',
+			rowDisplay: row ? window.getComputedStyle(row).display : '',
+			nameWeight: name ? Number(window.getComputedStyle(name).fontWeight) : 0
+		};
+	});
+	expect(editorStyles.rootPadding).toBeGreaterThanOrEqual(8);
+	expect(editorStyles.rootBackground).not.toBe('rgba(0, 0, 0, 0)');
+	expect(editorStyles.headingBorderWidth).toBeGreaterThanOrEqual(1);
+	expect(editorStyles.headingBorderStyle).not.toBe('none');
+	expect(editorStyles.listStyle).toBe('none');
+	expect(editorStyles.rowDisplay).toBe('flex');
+	expect(editorStyles.nameWeight).toBeGreaterThanOrEqual(600);
 });
 
 test('every theme differs from Clean in at least two computed style aspects', async ({ page }) => {

@@ -16,3 +16,7 @@
 - 2026-12-14: Allergen numbers have a visible muted label and numeric key; screen readers hear the same words as sighted visitors.
 - 2026-12-14: Cards use a stacked name/prices block and `min-height` plus stretch grid rows for equal height; prices keep their middle dot separator.
 - 2026-12-14: Screenshot 2 uses a 1280x900 viewport and screenshot 7 targets the Elementor editor with the widget selected, hiding Elementor's licence bar in capture CSS only.
+- 2026-12-14: Elementor widget registers its style handle in `get_style_depends()` and enqueues the front-end CSS on `elementor/preview/enqueue_styles`; the editor preview check asserts the section accent border and no `list-style` on items.
+- 2026-12-14: Allergen key uses `column-count: 2` so numbers fill top-to-bottom (2, 5, 7 in order); shot 6 is the bottom of the cafe menu with the full key. Cards layout uses two columns, stretches cards to the row width and keeps each label/price option `nowrap`.
+- 2026-12-14: wordpress.org assets use the Cokama footer green `#2D6A4F` (computed footer background `rgb(45, 106, 79)` on local www.cokama.new), white name and mint tagline. The 1544 banner name measures 75.6 px; contrast is 6.39:1 for the name and 5.56:1 for the tagline.
+- 2026-12-14: Local cokama.com product pages live on branch `cokama-import-tools-pages-1.2.21` of www-cokama-new and are pushed only, not deployed. All Access has a placeholder DRAFT terms page and "Coming soon" buttons until Freemius IDs exist.

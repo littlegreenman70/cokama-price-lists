@@ -14,3 +14,11 @@
 - Done: allergens show visible `Allergens: 2, 7`, numeric sorted key in columns; cards layout puts name above prices with `·` separator and equal heights.
 - Done: screenshots 2 (1280x900 editor), 6 (menu bottom with legend and allergen key), 7 (Elementor editor with selected widget) retaken clean; contact sheets rebuilt.
 - Done: smoke script fixes, Composer loader prefix and build namespace check; REPORT-07.md written.
+
+## Prompt 08
+
+- Done: Elementor editor preview loads front-end CSS and passes computed-style check; shot 7 retaken.
+- Done: allergen key reads 2, 5, 7 top-to-bottom with the full key in shot 6; cards layout is 2-column with no price wrapping; all theme shots and Elementor/screenshot captures retaken clean.
+- Done: `.wordpress-org/` assets built by `bin/build-assets.sh` with assertions; assets contact sheet built; readme review and wordpress.org name check complete.
+- Done: local `/tools/` product pages, overview cards and `/tools/all-access/` added on www.cokama.new; Accessibility Checker 0 problems on all pages; desktop and phone screenshots plus launch contact sheet saved.
+- Done: `launch/LAUNCH-CHECKLIST.md` and `REPORT-08.md` written; zip rebuilt and verified. Docker smoke remains the cloud step.

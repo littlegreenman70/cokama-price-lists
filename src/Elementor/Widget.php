@@ -7,6 +7,7 @@
 
 namespace Cokama\PriceLists\Elementor;
 
+use Cokama\PriceLists\Frontend\Assets;
 use Cokama\PriceLists\Frontend\Renderer;
 use Cokama\PriceLists\Storage\Lists;
 use Cokama\PriceLists\Support\Config;
@@ -69,6 +70,15 @@ class Widget extends \Elementor\Widget_Base {
 	 */
 	public function get_categories() {
 		return array( 'cokama', 'general' );
+	}
+
+	/**
+	 * Styles the widget needs in the editor preview and on the front end.
+	 *
+	 * @return array<int,string>
+	 */
+	public function get_style_depends() {
+		return array( Assets::STYLE );
 	}
 
 	/**

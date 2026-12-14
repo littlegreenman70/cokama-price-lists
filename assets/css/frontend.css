@@ -68,6 +68,10 @@
 	white-space: nowrap;
 }
 
+.cokama-pl__price {
+	white-space: nowrap;
+}
+
 .cokama-pl__price + .cokama-pl__price {
 	margin-left: 0.6rem;
 }
@@ -123,6 +127,10 @@
 
 .cokama-pl--layout-cards.cokama-pl--cols-3 .cokama-pl__items {
 	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cokama-pl--layout-cards .cokama-pl__items > .cokama-pl__item:only-child {
+	grid-column: 1 / -1;
 }
 
 .cokama-pl--layout-cards .cokama-pl__item {
@@ -239,8 +247,6 @@
 }
 
 .cokama-pl__allergen-key {
-	column-gap: 2rem;
-	columns: 2;
 	color: var(--cokama-pl-muted);
 	font-size: 0.9em;
 	list-style: decimal;
@@ -270,9 +276,5 @@
 	.cokama-pl--layout-cards .cokama-pl__items,
 	.cokama-pl--layout-cards.cokama-pl--cols-3 .cokama-pl__items {
 		grid-template-columns: 1fr;
-	}
-
-	.cokama-pl__allergen-key {
-		columns: 1;
 	}
 }
