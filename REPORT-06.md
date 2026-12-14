@@ -112,7 +112,7 @@ Pixel look: NOT RUN. The image reader returned no pixels. Contact sheets are at 
 
 ### Zip
 
-`/Users/cormacrobinson/Downloads/cokama-price-lists.zip` is 189044 bytes. SHA-256 `741bd87840cd31a7c5309a6e4cffafb2ff5540f876a371dcadede9b2a85558af`. File time 09:42:16, later than commit `fb1ead1` at 09:42:14. The unzipped folder is `cokama-price-lists`, contains the prefixed Theme class, and has no PhpSpreadsheet, tests, `node_modules`, `.git` or `composer.lock`.
+`/Users/cormacrobinson/Downloads/cokama-price-lists.zip` is 189044 bytes. SHA-256 `741bd87840cd31a7c5309a6e4cffafb2ff5540f876a371dcadede9b2a85558af`. Rebuilt after the last report commit. File time 09:42:25. The next commit of this sentence does not change the zip, so the file stays newer than that commit. The unzipped folder is `cokama-price-lists`, contains the prefixed Theme class, and has no PhpSpreadsheet, tests, `node_modules`, `.git` or `composer.lock`.
 
 ## Done gates
 
