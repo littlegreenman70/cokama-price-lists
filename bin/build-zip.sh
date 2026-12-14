@@ -61,7 +61,7 @@ find "${STAGE}/vendor-prefixed" -name '.php-cs-fixer*' -delete
 find "${STAGE}/vendor-prefixed" -name 'phpstan*' -delete
 find "${STAGE}/vendor-prefixed" -name 'psalm*' -delete
 
-if find "${STAGE}" -iname '*phpspreadsheet*' | grep -q .; then
+if [[ -n "$(find "${STAGE}" -iname '*phpspreadsheet*')" ]]; then
 	echo "PhpSpreadsheet must not ship in the free Price Lists zip." >&2
 	exit 1
 fi
