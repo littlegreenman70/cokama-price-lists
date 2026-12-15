@@ -59,9 +59,9 @@ test.describe('German translation proof', () => {
 		await page.goto(pageUrl);
 		const menu = page.locator('.cokama-pl').first();
 		await expect(menu).toBeVisible();
-		await expect(menu.getByText('Allergene:', { exact: true }).first()).toBeVisible();
+		await expect(menu.locator('.cokama-pl__item-allergens').first()).toContainText('Allergene:');
 		await assertNoEnglish(page, '.cokama-pl', ['Allergens:', 'Allergens', 'Tags']);
-		const proof = await assertLayout(page, '.cokama-pl');
+		const proof = await assertLayout(page, '.cokama-pl', '.cokama-pl__name, .cokama-pl__prices, .cokama-pl__item-allergens');
 		console.log('DE price lists front end layout proof ' + JSON.stringify(proof));
 	});
 });

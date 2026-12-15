@@ -5,10 +5,12 @@
 # Docker smoke test for Cokama Price Lists.
 #
 # Usage: bin/smoke-test.sh <php-version>   e.g. bin/smoke-test.sh 7.4
+#        bin/smoke-test.sh --local         run against www.cokama.new with WP-CLI
 #
 # Starts WordPress + MySQL, activates this plugin alongside Elementor and
 # Cokama Spreadsheet Tables, creates the demo lists, renders a shortcode,
-# checks the debug log, then uninstalls with data removal enabled.
+# checks the debug log, then uninstalls with data removal enabled. Local mode
+# runs the same render checks against www.cokama.new with throwaway lists.
 #
 # Options:
 #   COKAMA_PL_SMOKE_EXTRA  tar.gz of extra plugins, or one plugin folder.
@@ -19,21 +21,56 @@
 
 set -euo pipefail
 
-VERSION="${1:?Usage: bin/smoke-test.sh <php-version>}"
+LOCAL=0
+if [ "${1:-}" = "--local" ]; then
+	LOCAL=1
+	VERSION="local"
+	SITE="${COKAMA_SMOKE_SITE:-/opt/homebrew/var/www/www.cokama.new}"
+else
+	VERSION="${1:?Usage: bin/smoke-test.sh <--local|php-version>}"
+fi
 ROOT="${COKAMA_PL_SMOKE_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 KEY="${VERSION//./}"
 DB="cokama-pl-smoke-db-${KEY}"
 WEB="cokama-pl-smoke-web-${KEY}"
 NET="cokama-pl-smoke-net-${KEY}"
 PORT="${COKAMA_PL_SMOKE_PORT:-8898}"
-WP_PATH="/var/www/html"
 PLUGIN="cokama-price-lists"
+DEBUG_OFFSET=0
+if [ "${LOCAL}" = "1" ]; then
+	WP_PATH="${SITE}"
+	if [ -f "${WP_PATH}/wp-content/debug.log" ]; then
+		DEBUG_OFFSET="$(wc -c < "${WP_PATH}/wp-content/debug.log" | tr -d ' ')"
+	fi
+else
+	WP_PATH="/var/www/html"
+fi
 
 cleanup() {
+	if [ "${LOCAL}" = "1" ]; then
+		wp_cli eval --allow-root '
+			$ids = get_option( "cokama_pl_smoke_ids", array() );
+			if ( is_array( $ids ) ) {
+				$lists = new Cokama\PriceLists\Storage\Lists();
+				foreach ( $ids as $id ) {
+					$lists->delete( (int) $id );
+				}
+			}
+			delete_option( "cokama_pl_smoke_ids" );
+		' >/dev/null 2>&1 || true
+		return
+	fi
 	docker rm -f "${WEB}" >/dev/null 2>&1 || true
 	docker rm -f "${DB}" >/dev/null 2>&1 || true
 	docker network rm "${NET}" >/dev/null 2>&1 || true
 }
+if [ "${LOCAL}" = "1" ]; then
+	wp_cli() {
+		php -d memory_limit=512M /opt/homebrew/bin/wp --path="${SITE}" "$@"
+	}
+	trap cleanup EXIT
+	echo "== local: using ${SITE} =="
+else
 trap cleanup EXIT
 
 echo "== PHP ${VERSION}: starting MySQL and WordPress =="
@@ -121,11 +158,53 @@ else
 	wp_cli plugin install elementor cokama-spreadsheet-tables --activate --allow-root >/dev/null
 fi
 wp_cli plugin activate "${PLUGIN}" --allow-root
+fi
 
 echo "== PHP ${VERSION}: creating the demo lists and rendering a shortcode =="
-wp_cli cokama-pl demo --allow-root
-CAFE="$(wp_cli eval --allow-root 'echo (int) ( new Cokama\PriceLists\Storage\Lists() )->find_by_title("Harbour Café menu");')"
-HALL="$(wp_cli eval --allow-root 'echo (int) ( new Cokama\PriceLists\Storage\Lists() )->find_by_title("Room hire");')"
+if [ "${LOCAL}" = "1" ]; then
+	wp_cli eval --allow-root '
+		$lists = new Cokama\PriceLists\Storage\Lists();
+		$cafe = Cokama\PriceLists\Support\Schema::blank();
+		$cafe["layout"] = "menu";
+		$cafe["sections"] = array(
+			array(
+				"title" => "Breakfast",
+				"items" => array(
+					array(
+						"name" => "Porridge with berries",
+						"description" => "Oats, milk and seasonal berries.",
+						"price" => 4.5,
+						"tags" => array( "vegetarian" ),
+						"allergens" => array( 7 ),
+					),
+				),
+			),
+		);
+		$hall = Cokama\PriceLists\Support\Schema::blank();
+		$hall["layout"] = "cards";
+		$hall["sections"] = array(
+			array(
+				"title" => "Rooms",
+				"items" => array(
+					array(
+						"name" => "Main hall",
+						"description" => "Large hall with stage.",
+						"price" => 120,
+					),
+				),
+			),
+		);
+		$cafe_id = $lists->create( "Smoke café menu " . time(), $cafe );
+		$hall_id = $lists->create( "Smoke room hire " . time(), $hall );
+		update_option( "cokama_pl_smoke_ids", array( (int) $cafe_id, (int) $hall_id ) );
+	' >/dev/null
+	CAFE="$(wp_cli eval --allow-root 'echo (int) ( get_option("cokama_pl_smoke_ids", array() )[0] ?? 0 );')"
+	HALL="$(wp_cli eval --allow-root 'echo (int) ( get_option("cokama_pl_smoke_ids", array() )[1] ?? 0 );')"
+else
+	wp_cli cokama-pl demo --allow-root
+	CAFE="$(wp_cli eval --allow-root 'echo (int) ( new Cokama\PriceLists\Storage\Lists() )->find_by_title("Harbour Café menu");')"
+	HALL="$(wp_cli eval --allow-root 'echo (int) ( new Cokama\PriceLists\Storage\Lists() )->find_by_title("Room hire");')"
+fi
 
 RENDER="$(wp_cli eval --allow-root "echo do_shortcode('[cokama_price_list id=\"${CAFE}\" layout=\"menu\"]');")"
 grep -q 'class="cokama-pl' <<<"${RENDER}" || { echo "FAIL: the café menu did not render" >&2; exit 1; }
@@ -143,12 +222,24 @@ grep -q 'cokama-pl--layout-cards' <<<"${CARDS}" || { echo "FAIL: the Cards layou
 grep -q 'Main hall' <<<"${CARDS}" || { echo "FAIL: the room-hire list did not render" >&2; exit 1; }
 
 echo "== PHP ${VERSION}: checking debug.log =="
-if docker exec "${WEB}" sh -c "test -f ${WP_PATH}/wp-content/debug.log && grep -qi cokama ${WP_PATH}/wp-content/debug.log"; then
+if [ "${LOCAL}" = "1" ]; then
+	if [ -f "${WP_PATH}/wp-content/debug.log" ]; then
+		NEW_LOG="$(tail -c +$((DEBUG_OFFSET + 1)) "${WP_PATH}/wp-content/debug.log" | grep -i cokama || true)"
+		if [ -n "${NEW_LOG}" ]; then
+			echo "FAIL: debug.log has lines from Cokama plugins" >&2
+			echo "${NEW_LOG}" | tail -40 >&2
+			exit 1
+		fi
+	fi
+elif docker exec "${WEB}" sh -c "test -f ${WP_PATH}/wp-content/debug.log && grep -qi cokama ${WP_PATH}/wp-content/debug.log"; then
 	echo "FAIL: debug.log has lines from Cokama plugins" >&2
 	docker exec "${WEB}" grep -i cokama "${WP_PATH}/wp-content/debug.log" | tail -40 >&2
 	exit 1
 fi
 
+if [ "${LOCAL}" = "1" ]; then
+	echo "== local: skipping uninstall (shared site plugin stays active) =="
+else
 echo "== PHP ${VERSION}: uninstalling and checking data removal =="
 wp_cli eval --allow-root '
 	$settings = get_option("cokama_pl_settings", array());
@@ -172,6 +263,7 @@ fi
 if wp_cli option get cokama_pl_settings --allow-root >/dev/null 2>&1; then
 	echo "FAIL: settings option still exists after uninstall" >&2
 	exit 1
+fi
 fi
 
 echo "PASS: PHP ${VERSION} smoke test"

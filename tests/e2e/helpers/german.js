@@ -26,22 +26,32 @@ function enableGerman(domain) {
 	} catch (error) {
 		previous = '';
 	}
-	const source = path.join(ROOT, 'languages');
+	const domains = [domain, domain + '-pro'];
+	const sources = [path.join(ROOT, 'languages')];
+	const proSource = path.resolve(ROOT, '..', domain + '-pro', 'languages');
+	if (fs.existsSync(proSource)) {
+		sources.push(proSource);
+	}
 	const target = path.join(WP, 'wp-content', 'languages', 'plugins');
 	fs.mkdirSync(target, { recursive: true });
 	const copied = [];
-	if (fs.existsSync(source)) {
+	sources.forEach((source) => {
+		if (!fs.existsSync(source)) {
+			return;
+		}
 		fs.readdirSync(source).forEach((file) => {
-			if (!file.startsWith(domain + '-de_DE') || !/\.(mo|json)$/.test(file)) {
+			const matches = domains.some((candidate) => file.startsWith(candidate + '-de_DE'));
+			if (!matches || !/\.(mo|json)$/.test(file)) {
 				return;
 			}
 			const destination = path.join(target, file);
-			if (!fs.existsSync(destination)) {
-				fs.copyFileSync(path.join(source, file), destination);
+			const existed = fs.existsSync(destination);
+			fs.copyFileSync(path.join(source, file), destination);
+			if (!existed) {
 				copied.push(destination);
 			}
 		});
-	}
+	});
 	wp(['option', 'update', 'WPLANG', 'de_DE']);
 	try {
 		wp(['cache', 'flush']);
@@ -85,8 +95,8 @@ async function assertNoEnglish(page, scope, phrases) {
 	return { checked: phrases.length };
 }
 
-async function assertLayout(page, scope) {
-	const proof = await page.evaluate((selector) => {
+async function assertLayout(page, scope, extraSelector) {
+	const proof = await page.evaluate(({ selector, extra }) => {
 		const root = document.querySelector(selector);
 		if (!root) {
 			return { missing: selector, checked: 0, clipped: [], offscreen: [] };
@@ -96,7 +106,7 @@ async function assertLayout(page, scope) {
 			const box = node.getBoundingClientRect();
 			return style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) !== 0 && box.width > 0 && box.height > 0;
 		};
-		const nodes = root.querySelectorAll('button, a.button, .button, [role="tab"], .cokama-tt__chip, .cokama-st__chip, th');
+		const nodes = root.querySelectorAll('button, a.button, .button, [role="tab"], .cokama-tt__chip, .cokama-st__chip, th' + (extra ? ',' + extra : ''));
 		const clipped = [];
 		const offscreen = [];
 		let checked = 0;
@@ -115,7 +125,7 @@ async function assertLayout(page, scope) {
 			}
 		});
 		return { checked: checked, clipped: clipped, offscreen: offscreen };
-	}, scope);
+	}, { selector: scope, extra: extraSelector || '' });
 	if (proof.missing) {
 		throw new Error('Layout scope missing: ' + proof.missing);
 	}
