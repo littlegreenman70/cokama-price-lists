@@ -3,7 +3,7 @@
  * Plugin Name: Cokama Price Lists
  * Plugin URI: https://cokama.com/tools/cokama-price-lists/
  * Description: Menus and price lists for cafés, restaurants, trades, halls and small suppliers.
- * Version: 1.2.21
+ * Version: 1.2.22
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: iWorks Ireland
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'COKAMA_PL_VERSION', '1.2.21' );
+define( 'COKAMA_PL_VERSION', '1.2.22' );
 define( 'COKAMA_PL_FILE', __FILE__ );
 define( 'COKAMA_PL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'COKAMA_PL_URL', plugin_dir_url( __FILE__ ) );
