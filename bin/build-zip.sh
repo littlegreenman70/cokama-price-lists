@@ -67,6 +67,8 @@ if [[ -n "$(find "${STAGE}" -iname '*phpspreadsheet*')" ]]; then
 	exit 1
 fi
 
+bash "${ROOT}/bin/strip-dev-files.sh" "${STAGE}"
+
 php "${ROOT}/bin/check-prefixed-namespace.php" "${STAGE}/vendor-prefixed" 'Cokama\PriceLists\Vendor' 'Cokama_PriceLists_Vendor_' >&2
 
 rm -f "${OUT}"

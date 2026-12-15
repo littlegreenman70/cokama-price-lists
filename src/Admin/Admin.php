@@ -839,7 +839,7 @@ final class Admin {
 		if ( get_user_meta( get_current_user_id(), 'cokama_pl_pro_dismissed', true ) ) {
 			return;
 		}
-		$url = 'https://cokama.com/tools/cokama-price-lists/?utm_source=wp-plugin&utm_medium=link&utm_campaign=pl-free';
+		$url = 'https://cokama.com/plugins/cokama-price-lists/?utm_source=wp-plugin&utm_medium=link&utm_campaign=pl-free';
 		echo '<p class="cokama-pl-pro">' . esc_html__( 'Want offers, supplier-feed prices and a printable menu?', 'cokama-price-lists' ) . ' <a href="' . esc_url( $url ) . '">' . esc_html__( 'Cokama All Access: every Cokama Pro plugin, $10/year + VAT, 30-day money-back', 'cokama-price-lists' ) . '</a> ';
 		echo '<button type="button" class="button-link" id="cokama-pl-dismiss-pro" data-nonce="' . esc_attr( wp_create_nonce( 'cokama_pl_dismiss_pro' ) ) . '">' . esc_html__( 'Dismiss', 'cokama-price-lists' ) . '</button></p>';
 	}
