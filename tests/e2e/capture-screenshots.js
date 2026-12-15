@@ -456,6 +456,7 @@ async function signIn(browser, viewport) {
 		}
 
 		await context.close();
+		execFileSync('node', [path.join(__dirname, 'capture-german.js')], { stdio: 'inherit' });
 	} finally {
 		await browser.close();
 		if (complianz) {

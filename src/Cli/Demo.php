@@ -48,7 +48,7 @@ final class Demo {
 	public function demo() {
 		$cafe = $this->ensure( 'Harbour Café menu', $this->cafe() );
 		$hall = $this->ensure( 'Room hire', $this->hall() );
-		\WP_CLI::success( 'Harbour Café menu id ' . $cafe . '. Room hire id ' . $hall . '.' );
+		\WP_CLI::success( sprintf( /* translators: 1: café list id, 2: hall list id. */ __( 'Harbour Café menu id %1$d. Room hire id %2$d.', 'cokama-price-lists' ), $cafe, $hall ) );
 	}
 
 	/**

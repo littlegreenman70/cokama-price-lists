@@ -1,0 +1,36 @@
+{
+    "translation-revision-date": "2026-12-15T17:10:52+00:00",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "block\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "es_ES",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Layout": [
+                "Dise\u00f1o"
+            ],
+            "Price list": [
+                "Lista de precios"
+            ],
+            "Choose a price list": [
+                "Elige una lista de precios"
+            ],
+            "Use the list setting": [
+                "Utilice la configuraci\u00f3n de lista"
+            ],
+            "One section": [
+                "una secci\u00f3n"
+            ],
+            "Menu": [
+                "Carta"
+            ],
+            "Cards": [
+                "Tarjetas"
+            ]
+        }
+    }
+}

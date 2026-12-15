@@ -83,6 +83,8 @@ final class Block {
 			)
 		);
 
+		wp_set_script_translations( 'cokama-pl-block', 'cokama-price-lists', COKAMA_PL_DIR . 'languages' );
+
 		register_block_type(
 			COKAMA_PL_DIR . 'block',
 			array( 'render_callback' => array( $this, 'render' ) )

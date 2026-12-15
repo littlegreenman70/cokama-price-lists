@@ -1,6 +1,8 @@
 (function () {
 	'use strict';
 
+	var __ = window.wp.i18n.__;
+	var sprintf = window.wp.i18n.sprintf;
 	var dragged = null;
 	var deletedSection = null;
 	var deletedNext = null;
@@ -43,13 +45,13 @@
 
 	function tagChecks(base) {
 		var tags = [
-			['vegan', 'Vegan'],
-			['vegetarian', 'Vegetarian'],
-			['gluten_free', 'Gluten free'],
-			['dairy_free', 'Dairy free'],
-			['spicy', 'Spicy'],
-			['new', 'New'],
-			['popular', 'Popular']
+			['vegan', __('Vegan', 'cokama-price-lists')],
+			['vegetarian', __('Vegetarian', 'cokama-price-lists')],
+			['gluten_free', __('Gluten free', 'cokama-price-lists')],
+			['dairy_free', __('Dairy free', 'cokama-price-lists')],
+			['spicy', __('Spicy', 'cokama-price-lists')],
+			['new', __('New', 'cokama-price-lists')],
+			['popular', __('Popular', 'cokama-price-lists')]
 		];
 		return tags.map(function (tag) {
 			return '<label><input type="checkbox" name="' + base + '[tags][]" value="' + tag[0] + '" /> ' + tag[1] + '</label> ';
@@ -57,7 +59,22 @@
 	}
 
 	function allergenChecks(base) {
-		var names = ['Celery', 'Cereals containing gluten', 'Crustaceans', 'Eggs', 'Fish', 'Lupin', 'Milk', 'Molluscs', 'Mustard', 'Nuts', 'Peanuts', 'Sesame', 'Soya', 'Sulphites'];
+		var names = [
+			__('Celery', 'cokama-price-lists'),
+			__('Cereals containing gluten', 'cokama-price-lists'),
+			__('Crustaceans', 'cokama-price-lists'),
+			__('Eggs', 'cokama-price-lists'),
+			__('Fish', 'cokama-price-lists'),
+			__('Lupin', 'cokama-price-lists'),
+			__('Milk', 'cokama-price-lists'),
+			__('Molluscs', 'cokama-price-lists'),
+			__('Mustard', 'cokama-price-lists'),
+			__('Nuts', 'cokama-price-lists'),
+			__('Peanuts', 'cokama-price-lists'),
+			__('Sesame', 'cokama-price-lists'),
+			__('Soya', 'cokama-price-lists'),
+			__('Sulphites', 'cokama-price-lists')
+		];
 		return names.map(function (name, index) {
 			var number = index + 1;
 			return '<label><input type="checkbox" name="' + base + '[allergens][]" value="' + number + '" /> ' + number + ' ' + name + '</label> ';
@@ -71,18 +88,18 @@
 		wrap.setAttribute('draggable', 'true');
 		wrap.innerHTML =
 			'<input type="hidden" name="' + base + '[id]" value="" />' +
-			'<p><label>Item <input type="text" class="cokama-pl-quick-name" name="' + base + '[name]" value="" /></label> ' +
-			'<label>Price <input type="text" class="cokama-pl-quick-price" name="' + base + '[price]" value="" /></label></p>' +
-			'<p><label>Description<br /><textarea name="' + base + '[description]" rows="2" class="large-text"></textarea></label></p>' +
-			'<p><label>First price label <input type="text" name="' + base + '[price_label]" value="" /></label> ' +
-			'<label>Second price label <input type="text" name="' + base + '[price2_label]" value="" /></label> ' +
-			'<label>Second price <input type="text" name="' + base + '[price2]" value="" /></label></p>' +
-			'<p>Tags ' + tagChecks(base) +
-			'<label>Custom tags <input type="text" name="' + base + '[custom_tags]" value="" /></label></p>' +
-			'<p>Allergens ' + allergenChecks(base) + '</p>' +
-			'<p><label><input type="checkbox" name="' + base + '[hidden]" value="1" /> Hidden</label> ' +
-			'<button type="button" class="button cokama-pl-item-up">Move item up</button> ' +
-			'<button type="button" class="button cokama-pl-item-down">Move item down</button></p>';
+			'<p><label>' + __('Item', 'cokama-price-lists') + ' <input type="text" class="cokama-pl-quick-name" name="' + base + '[name]" value="" /></label> ' +
+			'<label>' + __('Price', 'cokama-price-lists') + ' <input type="text" class="cokama-pl-quick-price" name="' + base + '[price]" value="" /></label></p>' +
+			'<p><label>' + __('Description', 'cokama-price-lists') + '<br /><textarea name="' + base + '[description]" rows="2" class="large-text"></textarea></label></p>' +
+			'<p><label>' + __('First price label', 'cokama-price-lists') + ' <input type="text" name="' + base + '[price_label]" value="" /></label> ' +
+			'<label>' + __('Second price label', 'cokama-price-lists') + ' <input type="text" name="' + base + '[price2_label]" value="" /></label> ' +
+			'<label>' + __('Second price', 'cokama-price-lists') + ' <input type="text" name="' + base + '[price2]" value="" /></label></p>' +
+			'<p>' + __('Tags', 'cokama-price-lists') + ' ' + tagChecks(base) +
+			'<label>' + __('Custom tags', 'cokama-price-lists') + ' <input type="text" name="' + base + '[custom_tags]" value="" /></label></p>' +
+			'<p>' + __('Allergens', 'cokama-price-lists') + ' ' + allergenChecks(base) + '</p>' +
+			'<p><label><input type="checkbox" name="' + base + '[hidden]" value="1" /> ' + __('Hidden', 'cokama-price-lists') + '</label> ' +
+			'<button type="button" class="button cokama-pl-item-up">' + __('Move item up', 'cokama-price-lists') + '</button> ' +
+			'<button type="button" class="button cokama-pl-item-down">' + __('Move item down', 'cokama-price-lists') + '</button></p>';
 		return wrap;
 	}
 
@@ -92,14 +109,14 @@
 		fieldset.setAttribute('draggable', 'true');
 		fieldset.setAttribute('data-section', String(index));
 		fieldset.innerHTML =
-			'<legend>Section</legend>' +
+			'<legend>' + __('Section', 'cokama-price-lists') + '</legend>' +
 			'<input type="hidden" name="sections[' + index + '][id]" value="" />' +
-			'<p><label>Section title <input type="text" name="sections[' + index + '][title]" value="" /></label> ' +
-			'<button type="button" class="button cokama-pl-up">Move up</button> ' +
-			'<button type="button" class="button cokama-pl-down">Move down</button> ' +
-			'<button type="button" class="button cokama-pl-delete-section">Delete section</button></p>' +
+			'<p><label>' + __('Section title', 'cokama-price-lists') + ' <input type="text" name="sections[' + index + '][title]" value="" /></label> ' +
+			'<button type="button" class="button cokama-pl-up">' + __('Move up', 'cokama-price-lists') + '</button> ' +
+			'<button type="button" class="button cokama-pl-down">' + __('Move down', 'cokama-price-lists') + '</button> ' +
+			'<button type="button" class="button cokama-pl-delete-section">' + __('Delete section', 'cokama-price-lists') + '</button></p>' +
 			'<div class="cokama-pl-items"></div>' +
-			'<p><button type="button" class="button cokama-pl-add-item">Add item</button></p>';
+			'<p><button type="button" class="button cokama-pl-add-item">' + __('Add item', 'cokama-price-lists') + '</button></p>';
 		return fieldset;
 	}
 

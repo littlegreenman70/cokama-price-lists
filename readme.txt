@@ -58,6 +58,10 @@ By default the plugin uses your site language, and WooCommerce currency settings
 
 Yes. Add the shortcode, block or widget more than once, each pointing at a different price list. You can also show one section with the section attribute.
 
+= Can I help with translations? =
+
+Yes. The plugin ships with German, French, Spanish, Italian and Dutch. You can suggest or improve translations on translate.wordpress.org.
+
 == Screenshots ==
 
 1. The empty Price Lists screen.
@@ -72,6 +76,7 @@ Yes. Add the shortcode, block or widget more than once, each pointing at a diffe
 == Changelog ==
 
 = 1.2.21 =
+* Translation ready, with German, French, Spanish, Italian and Dutch included.
 * First release.
 
 == Upgrade Notice ==

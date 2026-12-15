@@ -27,3 +27,8 @@
 
 - Done: added generic extension hooks for the Pro add-on (item editor fields, item data filter, import accept/size/preview, shortcode defaults, rendered HTML data argument) and documented them in `docs/hooks.md`.
 - Done: free plugin keeps no offers, supplier feed or print code. WPCS, PHP 7.4 compat, PHPStan and PHPUnit pass; zip rebuilt and freshness check PASS.
+
+## Prompt 14
+
+- Done: translatable PHP/JS strings, POT with bundled core strings, five draft locales `.po`/`.mo`/`.json`, `bin/check-i18n.sh`, `bin/build-i18n.sh`, PHPUnit `TranslationTest`, Playwright `german.spec.js`, German capture steps `screenshot-9`/`screenshot-10`.
+- Next for nightly review: run full checks and retake screenshots including German shots.

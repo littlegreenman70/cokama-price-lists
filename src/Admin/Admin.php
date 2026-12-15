@@ -100,7 +100,8 @@ final class Admin {
 		}
 		wp_enqueue_style( 'cokama-pl-admin', COKAMA_PL_URL . 'assets/css/admin.css', array(), COKAMA_PL_VERSION );
 		wp_enqueue_style( 'cokama-pl-frontend', COKAMA_PL_URL . 'assets/css/frontend.css', array(), COKAMA_PL_VERSION );
-		wp_enqueue_script( 'cokama-pl-admin', COKAMA_PL_URL . 'assets/js/admin.js', array(), COKAMA_PL_VERSION, true );
+		wp_enqueue_script( 'cokama-pl-admin', COKAMA_PL_URL . 'assets/js/admin.js', array( 'wp-i18n' ), COKAMA_PL_VERSION, true );
+		wp_set_script_translations( 'cokama-pl-admin', 'cokama-price-lists', COKAMA_PL_DIR . 'languages' );
 		wp_localize_script(
 			'cokama-pl-admin',
 			'cokamaPlAdmin',
@@ -681,7 +682,7 @@ final class Admin {
 	 */
 	public function handle_preview() {
 		if ( ! current_user_can( Config::capability() ) ) {
-			wp_send_json_error( array( 'message' => 'forbidden' ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to do that.', 'cokama-price-lists' ) ), 403 );
 		}
 		check_ajax_referer( 'cokama_pl_preview', 'nonce' );
 		$id = isset( $_POST['list_id'] ) ? absint( wp_unslash( (string) $_POST['list_id'] ) ) : 0;

@@ -7,6 +7,7 @@
 
 namespace Cokama\PriceLists;
 
+use Cokama\PriceLists\Vendor\Cokama\Import\Support\Strings;
 use Cokama\PriceLists\Admin\Admin;
 use Cokama\PriceLists\Cli\Demo;
 use Cokama\PriceLists\Elementor\Elementor;
@@ -56,6 +57,7 @@ final class Plugin {
 	 * @return void
 	 */
 	public static function boot() {
+		Strings::set_text_domain( 'cokama-price-lists' );
 		self::instance();
 	}
 

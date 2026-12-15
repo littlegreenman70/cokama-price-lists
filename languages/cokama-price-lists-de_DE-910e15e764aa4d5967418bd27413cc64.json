@@ -1,0 +1,132 @@
+{
+    "translation-revision-date": "2026-12-15T17:10:52+00:00",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/js\/a.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "de_DE",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Section": [
+                "Abschnitt"
+            ],
+            "Section title": [
+                "Abschnittstitel"
+            ],
+            "Move up": [
+                "Bewegen Sie sich nach oben"
+            ],
+            "Move down": [
+                "Bewegen Sie sich nach unten"
+            ],
+            "Delete section": [
+                "Abschnitt l\u00f6schen"
+            ],
+            "Add item": [
+                "Artikel hinzuf\u00fcgen"
+            ],
+            "Item": [
+                "Artikel"
+            ],
+            "Price": [
+                "Preis"
+            ],
+            "Description": [
+                "Beschreibung"
+            ],
+            "First price label": [
+                "Erstes Preisschild"
+            ],
+            "Second price label": [
+                "Zweites Preisschild"
+            ],
+            "Second price": [
+                "Zweiter Preis"
+            ],
+            "Tags": [
+                "Schlagworte"
+            ],
+            "Custom tags": [
+                "Benutzerdefinierte Tags"
+            ],
+            "Allergens": [
+                "Allergene"
+            ],
+            "Hidden": [
+                "Versteckt"
+            ],
+            "Move item up": [
+                "Element nach oben verschieben"
+            ],
+            "Move item down": [
+                "Element nach unten verschieben"
+            ],
+            "Vegan": [
+                "Vegan"
+            ],
+            "Vegetarian": [
+                "Vegetarisch"
+            ],
+            "Gluten free": [
+                "Glutenfrei"
+            ],
+            "Dairy free": [
+                "Ohne Milchprodukte"
+            ],
+            "Spicy": [
+                "W\u00fcrzig"
+            ],
+            "New": [
+                "Neu"
+            ],
+            "Popular": [
+                "Beliebt"
+            ],
+            "Celery": [
+                "Sellerie"
+            ],
+            "Cereals containing gluten": [
+                "Getreide, das Gluten enth\u00e4lt"
+            ],
+            "Crustaceans": [
+                "Krebstiere"
+            ],
+            "Eggs": [
+                "Eier"
+            ],
+            "Fish": [
+                "Fische"
+            ],
+            "Lupin": [
+                "Lupinen"
+            ],
+            "Milk": [
+                "Milch"
+            ],
+            "Molluscs": [
+                "Weichtiere"
+            ],
+            "Mustard": [
+                "Senf"
+            ],
+            "Nuts": [
+                "Schalenfr\u00fcchte"
+            ],
+            "Peanuts": [
+                "Erdn\u00fcsse"
+            ],
+            "Sesame": [
+                "Sesam"
+            ],
+            "Soya": [
+                "Soja"
+            ],
+            "Sulphites": [
+                "Schwefeldioxid und Sulphite"
+            ]
+        }
+    }
+}
