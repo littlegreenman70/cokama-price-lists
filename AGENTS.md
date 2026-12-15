@@ -64,8 +64,15 @@ These rules apply to every prompt in this project. Save this file as `AGENTS.md`
 - Open the real admin pages and the real front end in a browser and look. Take screenshots into `docs/screenshots/`. Passing tests are not enough.
 - Build the zip with `bin/build-zip.sh` into `~/Downloads/<slug>.zip`. Then unzip it to a temp folder and check: right folder name, vendor prefixed, no dev files (tests, node_modules, .git, composer.lock if not needed), under 10 MB, check-suppressions = 0. Print the SHA-256.
 
-## 8. Done gate (end of every prompt)
-Finish with this table in the chat and in `REPORT-<n>.md`. Every row PASS, FAIL or NOT RUN, with the evidence (command + result).
+## 7a. Speed: test only what you touched, one full review per night (Cormac's rule, 15 Dec)
+- **No full review after every small change.** While working, after each change run only the quick checks for the repo you changed: `composer lint` on changed files plus the PHPUnit tests for the code you changed. Don't re-run Playwright, screenshots, zip builds, smoke, Plugin Check or CI watches mid-prompt.
+- **Never re-check repos you didn't touch.** Other plugins are out of scope unless the prompt names them.
+- **No full review at the end of a prompt.** A prompt ends with: quick checks green, commit, push, and a short `REPORT-<n>.md` (what changed, which tests you wrote, what still needs the nightly review). Write new tests, Playwright specs and capture steps, but don't run the slow ones.
+- **One full review per night, as its own separate prompt** (`NIGHTLY-REVIEW`, sent by Cormac at the end of the day). Only that prompt runs the full PHPUnit, Playwright, screenshots + contact sheets, zip builds + freshness, smoke `--local`, Plugin Check, check-suppressions, `gh pr checks`, and the Done gate, once for every repo changed that day. If something fails there, fix it and re-run only that failed check.
+- Don't start background watchers or reruns you'll have to chase later. No repeated "final checks".
+
+## 8. Done gate (nightly review only)
+Only the nightly review prompt fills in this table; normal prompts don't. Finish with this table in the chat and in `REPORT-<n>.md`. Every row PASS, FAIL or NOT RUN, with the evidence (command + result).
 
 | Check | Result | Evidence |
 |---|---|---|
