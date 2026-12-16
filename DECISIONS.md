@@ -1,0 +1,24 @@
+# Decisions: Cokama Price Lists
+
+- **Sections and items live in one post meta value.** A menu is a small ordered document. A custom table would add migrations without helping a typical café list. The house rule asks for a note: post meta is the simpler store.
+- **CSV only, no PhpSpreadsheet.** The free plugin imports CSV through `cokama-import-core`. Leaving the spreadsheet engine out keeps the wordpress.org zip small. Excel import is left for a later add-on.
+- **Price text is parsed, then stored as kind plus amount.** The editor accepts `4.50`, `POA` and `from 3.20`. CSV import uses the same parser, including `€1.234,50`.
+- **Currency defaults follow the locale, then WooCommerce.** Plugin settings and a per-list override win after that, so a hall in Ireland and a site that already set WooCommerce both start from the format visitors expect.
+- **The dotted leader is `aria-hidden`.** Screen readers hear the name and the price. On a narrow screen the leader hides and the price drops under the name.
+- **Tags always include text.** The icon is decorative. Colour is never the only signal.
+- **One Pro sentence in the readme and one dismissible link on our screens.** The free plugin has no licence code and no locked controls.
+- **CI drops the Microsoft apt index before installing Subversion.** GitHub `ubuntu-latest` fails `apt-get update` on that 403 index.
+- **Docker smoke is left for Claude.** Docker is not installed on this Mac. The local smoke runs on www.cokama.new.
+- **Screen and action links add the nonce with `add_query_arg`.** This local WordPress returns `esc_html()` from `wp_nonce_url()`, so a redirect built from that helper arrived with `&amp;` and the editor never opened. The same raw URL is safe in an `href` because the template escapes it.
+- **The tag legend and allergen key list each value once.** Repeating Milk on every drink made the key unreadable.
+- **Elementor page setup clears the element cache.** Elementor keeps rendered HTML, so updating the widget settings without clearing that cache left the front page empty.
+- 2026-12-14: Theme differences are expressed only through shared tokens and a few theme-scoped rules, so all six stay free and identical in name to the family.
+- 2026-12-14: Allergen numbers have a visible muted label and numeric key; screen readers hear the same words as sighted visitors.
+- 2026-12-14: Cards use a stacked name/prices block and `min-height` plus stretch grid rows for equal height; prices keep their middle dot separator.
+- 2026-12-14: Screenshot 2 uses a 1280x900 viewport and screenshot 7 targets the Elementor editor with the widget selected, hiding Elementor's licence bar in capture CSS only.
+- 2026-12-14: Elementor widget registers its style handle in `get_style_depends()` and enqueues the front-end CSS on `elementor/preview/enqueue_styles`; the editor preview check asserts the section accent border and no `list-style` on items.
+- 2026-12-14: Allergen key uses `column-count: 2` so numbers fill top-to-bottom (2, 5, 7 in order); shot 6 is the bottom of the cafe menu with the full key. Cards layout uses two columns, stretches cards to the row width and keeps each label/price option `nowrap`.
+- 2026-12-14: wordpress.org assets use the Cokama footer green `#2D6A4F` (computed footer background `rgb(45, 106, 79)` on local www.cokama.new), white name and mint tagline. The 1544 banner name measures 75.6 px; contrast is 6.39:1 for the name and 5.56:1 for the tagline.
+- 2026-12-14: Local cokama.com product pages live on branch `cokama-import-tools-pages-1.2.21` of www-cokama-new and are pushed only, not deployed. All Access has a placeholder DRAFT terms page and "Coming soon" buttons until Freemius IDs exist.
+- 2026-12-14: Added generic hooks for Price Lists Pro only: `cokama_pl_item_fields`, `cokama_pl_item_data`, `cokama_pl_import_accept`, `cokama_pl_import_max_bytes`, `cokama_pl_import_preview`, `cokama_pl_shortcode_defaults`, and pass sanitized list data as the fourth argument of existing `cokama_pl_rendered`. All are documented in `docs/hooks.md`; none contain offer, supplier feed or print logic.
+- 2026-12-15: Prompt 14: free plugin has no `load_plugin_textdomain()`; POT includes bundled core strings; ships five 100% draft locales and JS JSON; German proof spec and capture steps (`screenshot-9-german-admin.png`, `screenshot-10-german-frontend.png`).

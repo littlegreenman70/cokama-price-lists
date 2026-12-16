@@ -1,0 +1,1460 @@
+# Draft translation, needs a native speaker review
+# Copyright (C) 2026 iWorks Ireland
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Cokama Price Lists 1.2.22\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cokama-price-"
+"lists\n"
+"POT-Creation-Date: 2026-12-15T17:25:46+00:00\n"
+"PO-Revision-Date: 2026-12-15T17:10:52+00:00\n"
+"Last-Translator: Draft translation, needs a native speaker review\n"
+"Language-Team: none\n"
+"Language: nl_NL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: cokama-price-lists\n"
+"X-Generator: Cokama draft\n"
+
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:45
+#, php-format
+msgid "Last updated %s"
+msgstr "Laatst bijgewerkt %s"
+
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:46
+msgid "Could not refresh this table."
+msgstr "Kan deze tabel niet vernieuwen."
+
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:47
+msgid "Showing the last good data."
+msgstr "De laatste goede gegevens worden weergegeven."
+
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:48
+msgid "Up"
+msgstr "Op"
+
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:49
+msgid "Down"
+msgstr "Naar beneden"
+
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:74
+#, php-format
+msgid "Front-end asset not found: %s"
+msgstr "Front-end-item niet gevonden: %s"
+
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:104
+msgid ""
+"Could not build the front-end asset URL. Pass the plugin main file to "
+"Assets::enqueue()."
+msgstr ""
+"Kan de front-end-item-URL niet samenstellen. Geef het hoofdbestand van de "
+"plug-in door aan Assets::enqueue()."
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:151
+msgid "Text"
+msgstr "Tekst"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:152
+msgid "Number"
+msgstr "Nummer"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:153
+msgid "Money"
+msgstr "Geld"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:154
+msgid "Percentage"
+msgstr "Percentage"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:155
+msgid "Date"
+msgstr "Datum"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:156
+msgid "Time"
+msgstr "Tijd"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:157
+msgid "Day and time"
+msgstr "Dag en tijd"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:158
+msgid "Duration"
+msgstr "Duur"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:159
+#: src/Admin/Admin.php:270
+msgid "Phone"
+msgstr "Telefoon"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:160
+msgid "Email"
+msgstr "E-mail"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:161
+msgid "Link"
+msgstr "Link"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:162
+msgid "Long text"
+msgstr "Lange tekst"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:163
+msgid "Yes or no"
+msgstr "Ja of nee"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/FieldMap.php:42
+msgid "Every mapped column needs a key."
+msgstr "Elke toegewezen kolom heeft een sleutel nodig."
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/RowFilter.php:326
+msgid "Every filter rule needs a column and an operator."
+msgstr "Elke filterregel heeft een kolom en een operator nodig."
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/RowFilter.php:331
+#, php-format
+msgid "Unknown filter operator: %s"
+msgstr "Onbekende filteroperator: %s"
+
+#: vendor-prefixed/cokama/import-core/src/Model/Range.php:71
+msgid "The range is empty."
+msgstr "Het bereik is leeg."
+
+#: vendor-prefixed/cokama/import-core/src/Model/Range.php:75
+msgid "Ranges must look like A1:F40."
+msgstr "Bereiken moeten er uitzien als A1:F40."
+
+#: vendor-prefixed/cokama/import-core/src/Model/Range.php:89
+msgid "The range end must come after its start."
+msgstr "Het einde van het bereik moet na het begin ervan komen."
+
+#: vendor-prefixed/cokama/import-core/src/Model/Source.php:123
+msgid "A source id is required."
+msgstr "Een bron-ID is vereist."
+
+#: vendor-prefixed/cokama/import-core/src/Model/Source.php:126
+msgid "Source ids may only contain letters, numbers, hyphens and underscores."
+msgstr ""
+"Bron-ID's mogen alleen letters, cijfers, koppeltekens en "
+"onderstrepingstekens bevatten."
+
+#: vendor-prefixed/cokama/import-core/src/Model/Source.php:129
+msgid "A source type is required."
+msgstr "Er is een brontype vereist."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:146
+#, php-format
+msgid "Unsupported table data schema: %s"
+msgstr "Niet-ondersteund tabelgegevensschema: %s"
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:485
+msgid "imported_at must be a UTC timestamp such as 2026-12-13T15:00:00Z."
+msgstr ""
+"geïmporteerd_at moet een UTC-tijdstempel zijn, zoals 2026-12-13T15:00:00Z."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:500
+msgid "columns must be a list."
+msgstr "kolommen moeten een lijst zijn."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:507
+msgid "Every column needs a key."
+msgstr "Elke kolom heeft een sleutel nodig."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:512
+#, php-format
+msgid "Duplicate column key: %s"
+msgstr "Dubbele kolomsleutel: %s"
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:537
+msgid "styles must be a dictionary."
+msgstr "stijlen moeten een woordenboek zijn."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:544
+msgid "Style ids must look like s1."
+msgstr "Stijl-ID's moeten er uitzien als s1."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:547
+#, php-format
+msgid "Style %s must be an array."
+msgstr "Stijl %s moet een array zijn."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:565
+msgid "rows must be a list."
+msgstr "rijen moeten een lijst zijn."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:571
+msgid "Every row must be a list of cells."
+msgstr "Elke rij moet een lijst met cellen zijn."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:574
+msgid "A row has more cells than there are columns."
+msgstr "Een rij bevat meer cellen dan kolommen."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:602
+msgid "Cell values must be finite."
+msgstr "Celwaarden moeten eindig zijn."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:605
+msgid "Cell values must be strings, numbers, booleans or null."
+msgstr "Celwaarden moeten tekenreeksen, getallen, booleans of null zijn."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:617
+msgid "Cell style ids must look like s1."
+msgstr "Celstijl-ID's moeten er uitzien als s1."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:736
+#, php-format
+msgid "This table has %1$d columns; the limit is %2$d."
+msgstr "Deze tabel heeft %1$d-kolommen; de limiet is %2$d."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:743
+#, php-format
+msgid "This table has %1$d cells; the limit is %2$d."
+msgstr "Deze tabel bevat %1$d cellen; de limiet is %2$d."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:749
+#, php-format
+msgid ""
+"This table uses %1$d distinct styles; the limit is %2$d. Turn off \"keep "
+"styles\" to import it."
+msgstr ""
+"Deze tabel gebruikt %1$d verschillende stijlen; de limiet is %2$d. Schakel "
+"'stijlen behouden' uit om deze te importeren."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/FileTypeDetector.php:41
+msgid "The file is empty."
+msgstr "Het bestand is leeg."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/FileTypeDetector.php:50
+#, php-format
+msgid ""
+"The file%s is a ZIP archive but not a spreadsheet. Upload an XLSX or ODS "
+"file."
+msgstr ""
+"Het bestand %s is een ZIP-archief, maar geen spreadsheet. Upload een XLSX- "
+"of ODS-bestand."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/FileTypeDetector.php:61
+#, php-format
+msgid "The file%s is not a spreadsheet, CSV or JSON file."
+msgstr "Het bestand %s is geen spreadsheet-, CSV- of JSON-bestand."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/FileTypeDetector.php:66
+#, php-format
+msgid "The file%s is empty."
+msgstr "Het bestand%s is leeg."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:62
+msgid "Paste the Google Sheet link."
+msgstr "Plak de Google Spreadsheet-link."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:69
+msgid "That does not look like a Google Sheets link."
+msgstr "Dat lijkt niet op een Google Spreadsheets-link."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:75
+msgid "That is not a docs.google.com Google Sheets link."
+msgstr "Dat is geen docs.google.com Google Spreadsheets-link."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:78
+msgid ""
+"That link does not point to a Google Sheet. Copy the address from the "
+"browser bar while the sheet is open."
+msgstr ""
+"Die link verwijst niet naar een Google-spreadsheet. Kopieer het adres uit de "
+"browserbalk terwijl het blad geopend is."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:224
+msgid ""
+"This Google Sheet is private. Set sharing to \"Anyone with the link can "
+"view\", or add a Google service account."
+msgstr ""
+"Dit Google-spreadsheet is privé. Stel het delen in op 'Iedereen met de link "
+"kan bekijken', of voeg een Google-serviceaccount toe."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:227
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:214
+#, php-format
+msgid "Google Sheets answered with HTTP %s."
+msgstr "Google Spreadsheets antwoordde met HTTP %s."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:230
+#, php-format
+msgid "This Google Sheet is larger than the %s MB import limit."
+msgstr "Deze Google-spreadsheet is groter dan de importlimiet van %s MB."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:233
+msgid "The Google Sheet returned an empty file."
+msgstr "De Google-spreadsheet heeft een leeg bestand geretourneerd."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:72
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:114
+msgid "The Google service account key needs client_email and private_key."
+msgstr ""
+"Voor de Google-serviceaccountsleutel zijn client_email en private_key nodig."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:76
+msgid "The Google service account private key could not be read."
+msgstr "De privésleutel van het Google-serviceaccount kan niet worden gelezen."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:96
+msgid "The Google service account JWT could not be signed."
+msgstr "Het Google-serviceaccount JWT kan niet worden ondertekend."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:126
+msgid "The HTTP client cannot request a Google access token."
+msgstr "De HTTP-client kan geen Google-toegangstoken aanvragen."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:147
+msgid ""
+"Google refused the service account key. Check that the key is active and the "
+"Sheets API is enabled."
+msgstr ""
+"Google heeft de serviceaccountsleutel geweigerd. Controleer of de sleutel "
+"actief is en de Spreadsheets-API is ingeschakeld."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:151
+msgid "Google did not return an access token for this service account."
+msgstr "Google heeft geen toegangstoken geretourneerd voor dit serviceaccount."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:177
+msgid "Paste the full Google service account JSON key."
+msgstr "Plak de volledige JSON-sleutel van het Google-serviceaccount."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:185
+msgid "Paste the Google Sheet link or its spreadsheet id."
+msgstr "Plak de Google Spreadsheet-link of de bijbehorende spreadsheet-ID."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:211
+#, php-format
+msgid ""
+"This Google Sheet was not shared with the service account. Share it as "
+"Viewer with %s."
+msgstr ""
+"Deze Google-spreadsheet is niet gedeeld met het serviceaccount. Deel het als "
+"Viewer met %s."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:218
+msgid "The Google Sheet returned no rows for that tab and range."
+msgstr ""
+"Het Google-spreadsheet heeft geen rijen geretourneerd voor dat tabblad en "
+"bereik."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/JsonReader.php:130
+msgid "This JSON source has no content."
+msgstr "Deze JSON-bron heeft geen inhoud."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/JsonReader.php:144
+#, php-format
+msgid "This feed is not valid JSON: %s"
+msgstr "Deze feed is geen geldige JSON: %s"
+
+#: vendor-prefixed/cokama/import-core/src/Reader/JsonReader.php:148
+msgid "This feed is empty JSON."
+msgstr "Deze feed is een lege JSON."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/JsonReader.php:155
+#, php-format
+msgid "The JSON path \"%s\" was not found in the feed."
+msgstr "Het JSON-pad '%s' is niet gevonden in de feed."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/JsonReader.php:162
+msgid "The selected JSON value must be an object or a list."
+msgstr "De geselecteerde JSON-waarde moet een object of een lijst zijn."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:70
+msgid "Enter a SELECT query."
+msgstr "Voer een SELECT-query in."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:73
+msgid "The query contains an invalid character."
+msgstr "De query bevat een ongeldig teken."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:76
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:497
+msgid "Semicolons are not allowed in a database query."
+msgstr "Puntkomma's zijn niet toegestaan ​​in een databasequery."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:81
+msgid "Only a single SELECT or WITH ... SELECT query is allowed."
+msgstr "Er is slechts één enkele SELECT- of WITH ... SELECT-query toegestaan."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:84
+msgid "A WITH query must contain a SELECT."
+msgstr "Een WITH-query moet een SELECT bevatten."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:87
+msgid "INTO is not allowed in a read-only query."
+msgstr "INTO is niet toegestaan ​​in een alleen-lezen-query."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:88
+msgid "FOR UPDATE is not allowed in a read-only query."
+msgstr "FOR UPDATE is niet toegestaan ​​in een alleen-lezen-query."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:89
+msgid "FOR SHARE is not allowed in a read-only query."
+msgstr "FOR SHARE is niet toegestaan ​​in een alleen-lezen-query."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:90
+msgid "LOCK is not allowed in a read-only query."
+msgstr "LOCK is niet toegestaan ​​in een alleen-lezen-query."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:91
+msgid "OUTFILE is not allowed in a read-only query."
+msgstr "OUTFILE is niet toegestaan ​​in een alleen-lezen-query."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:92
+msgid "DUMPFILE is not allowed in a read-only query."
+msgstr "DUMPFILE is niet toegestaan ​​in een alleen-lezen-query."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:93
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:94
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:95
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:96
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:97
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:98
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:99
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:100
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:101
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:102
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:103
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:104
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:105
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:106
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:107
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:108
+msgid "Only SELECT queries are allowed."
+msgstr "Alleen SELECT-query's zijn toegestaan."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:109
+msgid "LOAD_FILE is not allowed."
+msgstr "LOAD_FILE is niet toegestaan."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:110
+msgid "SLEEP is not allowed."
+msgstr "SLAPEN is niet toegestaan."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:111
+msgid "BENCHMARK is not allowed."
+msgstr "BENCHMARK is niet toegestaan."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:112
+msgid "GET_LOCK is not allowed."
+msgstr "GET_LOCK is niet toegestaan."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:113
+msgid "RELEASE_LOCK is not allowed."
+msgstr "RELEASE_LOCK is niet toegestaan."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:114
+msgid "PREPARE is not allowed."
+msgstr "VOORBEREIDEN is niet toegestaan."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:136
+msgid "The site database prefix contains unexpected characters."
+msgstr "Het sitedatabasevoorvoegsel bevat onverwachte tekens."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:183
+msgid "The site database tables could not be listed."
+msgstr "De databasetabellen van de site kunnen niet worden weergegeven."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:200
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:260
+msgid "That table is not in this site's database."
+msgstr "Die tabel staat niet in de database van deze site."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:206
+msgid "The table columns could not be read."
+msgstr "De tabelkolommen konden niet worden gelezen."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:229
+msgid "Only site administrators can read the site database."
+msgstr "Alleen sitebeheerders kunnen de sitedatabase lezen."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:232
+msgid "Database SQL sources are switched off on this site."
+msgstr "Database SQL-bronnen zijn uitgeschakeld op deze site."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:256
+msgid "Choose a table from this site's database."
+msgstr "Kies een tabel uit de database van deze site."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:278
+#, php-format
+msgid "The column \"%s\" is not in that table."
+msgstr "De kolom \"%s\" staat niet in die tabel."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:315
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:322
+#, php-format
+msgid "The database query failed: %s"
+msgstr "De databasequery is mislukt: %s"
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:344
+msgid "The database query failed."
+msgstr "De databasequery is mislukt."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:415
+msgid "The site database is not available."
+msgstr "De sitedatabase is niet beschikbaar."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:500
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:503
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:506
+msgid "Comments are not allowed in a database query."
+msgstr "Opmerkingen zijn niet toegestaan ​​in een databasequery."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:511
+msgid "The query has an unclosed quote."
+msgstr "De query bevat een niet-gesloten citaat."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:61
+msgid "Paste the OneDrive or SharePoint link."
+msgstr "Plak de OneDrive- of SharePoint-link."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:68
+msgid "That does not look like a OneDrive or SharePoint link."
+msgstr "Dat lijkt niet op een OneDrive- of SharePoint-koppeling."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:73
+msgid "Use the https:// OneDrive or SharePoint link."
+msgstr "Gebruik de link https:// OneDrive of SharePoint."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:84
+msgid "Only 1drv.ms, onedrive.live.com and SharePoint links are accepted."
+msgstr ""
+"Alleen 1drv.ms-, onedrive.live.com- en SharePoint-links worden geaccepteerd."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:158
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:174
+msgid ""
+"This link needs a Microsoft sign-in. Set the file to 'Anyone with the link "
+"can view', or use a CSV export."
+msgstr ""
+"Voor deze link is een Microsoft-aanmelding vereist. Stel het bestand in op "
+"'Iedereen met de link kan bekijken', of gebruik een CSV-export."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:161
+#, php-format
+msgid "OneDrive answered with HTTP %s."
+msgstr "OneDrive antwoordde met HTTP %s."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:164
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:143
+#, php-format
+msgid "This file is larger than the %s MB import limit."
+msgstr "Dit bestand is groter dan de importlimiet van %s MB."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:167
+msgid "The OneDrive link returned an empty file."
+msgstr "De OneDrive-koppeling retourneerde een leeg bestand."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/ReaderFactory.php:63
+#, php-format
+msgid "There is no reader for the source type \"%s\"."
+msgstr "Er is geen lezer voor het brontype \"%s\"."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:72
+msgid "Enter the API URL."
+msgstr "Voer de API-URL in."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:76
+msgid "Choose a supported pagination mode."
+msgstr "Kies een ondersteunde pagineringsmodus."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:136
+msgid "The API response is larger than the import limit."
+msgstr "Het API-antwoord is groter dan de importlimiet."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:140
+msgid "The API did not return valid JSON."
+msgstr "De API heeft geen geldige JSON geretourneerd."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:143
+msgid "The API returned JSON that is not a list of records."
+msgstr "De API heeft JSON geretourneerd die geen lijst met records is."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:163
+#, php-format
+msgid "The API returned more than %d records; narrow the query."
+msgstr "De API heeft meer dan %d-records geretourneerd; beperk de vraag."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:255
+#, php-format
+msgid "The API answered with HTTP %s."
+msgstr "De API antwoordde met HTTP %s."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:258
+#, php-format
+msgid "The API response is larger than the %s MB import limit."
+msgstr "Het API-antwoord is groter dan de importlimiet van %s MB."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:261
+msgid "The API returned an empty response."
+msgstr "De API heeft een leeg antwoord geretourneerd."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:338
+#, php-format
+msgid "The JSON path \"%s\" was not found in the API response."
+msgstr "Het JSON-pad '%s' is niet gevonden in het API-antwoord."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:58
+msgid "This file looks like JSON. Use the JSON source type."
+msgstr "Dit bestand lijkt op JSON. Gebruik het JSON-brontype."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:85
+msgid ""
+"Reading XLSX, XLS and ODS files needs the spreadsheet engine, which this "
+"plugin does not include. Upload a CSV file instead."
+msgstr ""
+"Voor het lezen van XLSX-, XLS- en ODS-bestanden is de spreadsheet-engine "
+"nodig, die deze plug-in niet bevat. Upload in plaats daarvan een CSV-bestand."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:130
+msgid "The file could not be read."
+msgstr "Het bestand kon niet worden gelezen."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:134
+msgid "This source has no file or content."
+msgstr "Deze bron bevat geen bestand of inhoud."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:176
+msgid "The CSV file could not be opened."
+msgstr "Het CSV-bestand kon niet worden geopend."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:191
+#, php-format
+msgid "This CSV has more than %1$d columns; the limit is %2$d."
+msgstr "Deze CSV heeft meer dan %1$d kolommen; de limiet is %2$d."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:196
+#, php-format
+msgid "This CSV has more than %1$d cells; the limit is %2$d."
+msgstr "Deze CSV bevat meer dan %1$d cellen; de limiet is %2$d."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:269
+#, php-format
+msgid "The spreadsheet could not be read: %s"
+msgstr "Het spreadsheet kon niet worden gelezen: %s"
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:277
+#, php-format
+msgid "There is no sheet called \"%s\" in this file."
+msgstr "Er is geen blad met de naam \"%s\" in dit bestand."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:293
+#, php-format
+msgid "This sheet has more than %1$d cells; the limit is %2$d."
+msgstr "Dit blad bevat meer dan %1$d cellen; de limiet is %2$d."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:627
+#, php-format
+msgid "The file type \"%s\" needs a different reader."
+msgstr "Het bestandstype \"%s\" heeft een andere lezer nodig."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:117
+#, php-format
+msgid "The feed answered with HTTP %d."
+msgstr "De feed antwoordde met HTTP %d."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:123
+#, php-format
+msgid "The feed is larger than the %s MB import limit."
+msgstr "De feed is groter dan de importlimiet van %s MB."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:126
+msgid "The feed returned an empty response."
+msgstr "De feed retourneerde een leeg antwoord."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:183
+msgid "This source has no URL."
+msgstr "Deze bron heeft geen URL."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:188
+msgid "That does not look like a web address."
+msgstr "Dat lijkt niet op een webadres."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:191
+msgid "Web addresses with a username or password are not allowed."
+msgstr "Webadressen met een gebruikersnaam of wachtwoord zijn niet toegestaan."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:196
+msgid "Only http and https links can be imported."
+msgstr "Alleen http- en https-links kunnen worden geïmporteerd."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:204
+msgid "Use an https link. Plain http is refused unless the site allows it."
+msgstr ""
+"Gebruik een https-link. Normale http wordt geweigerd, tenzij de site dit "
+"toestaat."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:210
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:230
+msgid "Private and local addresses cannot be imported."
+msgstr "Privé- en lokale adressen kunnen niet worden geïmporteerd."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/WpHttpClient.php:31
+msgid "The URL reader needs WordPress to be loaded."
+msgstr "De URL-lezer heeft WordPress nodig om te laden."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/WpHttpClient.php:36
+#, php-format
+msgid "The feed could not be reached: %s"
+msgstr "De feed kon niet worden bereikt: %s"
+
+#: vendor-prefixed/cokama/import-core/src/Reader/WpHttpClient.php:61
+msgid "The REST reader needs WordPress to be loaded."
+msgstr "De REST-lezer heeft WordPress nodig om te laden."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/WpHttpClient.php:66
+msgid "The sign-in service could not be reached."
+msgstr "De inlogservice is niet bereikbaar."
+
+#: vendor-prefixed/cokama/import-core/src/Rest/Routes.php:66
+msgid "This table is not published."
+msgstr "Deze tabel is niet gepubliceerd."
+
+#: vendor-prefixed/cokama/import-core/src/Rest/Routes.php:83
+#: vendor-prefixed/cokama/import-core/src/Rest/Routes.php:88
+msgid "Unknown table."
+msgstr "Onbekende tafel."
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/CronHealth.php:70
+msgid "WP-Cron is off and a server cron is reaching the imports."
+msgstr "WP-Cron staat uit en een servercron bereikt de import."
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/CronHealth.php:72
+msgid ""
+"WP-Cron is off and no server cron has reached the imports yet. Add the "
+"server cron line below."
+msgstr ""
+"WP-Cron staat uit en er heeft nog geen servercron de import bereikt. Voeg "
+"hieronder de cron-regel van de server toe."
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/CronHealth.php:74
+msgid "Imports are running through WP-Cron."
+msgstr "De import loopt via WP-Cron."
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/CronHealth.php:76
+msgid ""
+"No import has run yet. WP-Cron only runs when the site gets a page view; add "
+"a server cron for reliability."
+msgstr ""
+"Er heeft nog geen import plaatsgevonden. WP-Cron werkt alleen wanneer de "
+"site paginaweergave krijgt; voeg een servercron toe voor betrouwbaarheid."
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/CronHealth.php:78
+msgid ""
+"WP-Cron has not run an import recently. Low-traffic sites should add the "
+"server cron line below."
+msgstr ""
+"WP-Cron heeft recentelijk geen import uitgevoerd. Sites met weinig verkeer "
+"moeten de onderstaande server-cron-regel toevoegen."
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:67
+msgid "Every minute"
+msgstr "Elke minuut"
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:68
+msgid "Every 2 minutes"
+msgstr "Elke 2 minuten"
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:69
+msgid "Every 5 minutes"
+msgstr "Elke 5 minuten"
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:70
+msgid "Every 15 minutes"
+msgstr "Elke 15 minuten"
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:71
+msgid "Every 30 minutes"
+msgstr "Elke 30 minuten"
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:72
+msgid "Hourly"
+msgstr "Per uur"
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:73
+msgid "Daily"
+msgstr "Dagelijks"
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Alert.php:164
+#, php-format
+msgid "Import recovered: %s"
+msgstr "Import hersteld: %s"
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Alert.php:165
+#, php-format
+msgid ""
+"The import \"%1$s\" is working again.\n"
+"\n"
+"%2$s\n"
+msgstr ""
+"De import \"%1$s\" werkt weer.\n"
+"\n"
+"%2$s\n"
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Alert.php:167
+#, php-format
+msgid "Import failed: %s"
+msgstr "Importeren mislukt: %s"
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Alert.php:168
+#, php-format
+msgid ""
+"The import \"%1$s\" has stopped working. The last good data is still on the "
+"site.\n"
+"\n"
+"%2$s\n"
+msgstr ""
+"De import \"%1$s\" werkt niet meer. De laatste goede gegevens staan nog op "
+"de site.\n"
+"\n"
+"%2$s\n"
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Cache.php:258
+#, php-format
+msgid "Unsupported cached table schema: %d"
+msgstr "Niet-ondersteund tabelschema in cache: %d"
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Cache.php:359
+msgid "This table could not be saved because it contains invalid text."
+msgstr ""
+"Deze tabel kan niet worden opgeslagen omdat deze ongeldige tekst bevat."
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Cache.php:375
+msgid "Stored table data is corrupt."
+msgstr "Opgeslagen tabelgegevens zijn beschadigd."
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Store.php:37
+msgid ""
+"Storage prefixes may only contain lowercase letters, numbers and underscores "
+"(up to 40 characters)."
+msgstr ""
+"Opslagvoorvoegsels mogen alleen kleine letters, cijfers en "
+"onderstrepingstekens bevatten (maximaal 40 tekens)."
+
+#: vendor-prefixed/cokama/import-core/src/Style/StyleRegistry.php:100
+#, php-format
+msgid ""
+"This sheet uses more than %d distinct cell styles. Turn off \"keep styles\" "
+"to import it."
+msgstr ""
+"Dit blad gebruikt meer dan %d verschillende celstijlen. Schakel 'stijlen "
+"behouden' uit om deze te importeren."
+
+#: vendor-prefixed/cokama/import-core/src/Support/SecretBox.php:38
+msgid "The secret could not be encrypted."
+msgstr "Het geheim kon niet worden gecodeerd."
+
+#: vendor-prefixed/cokama/import-core/src/Support/SecretBox.php:56
+#: vendor-prefixed/cokama/import-core/src/Support/SecretBox.php:62
+msgid "The stored secret could not be read."
+msgstr "Het opgeslagen geheim kon niet worden gelezen."
+
+#: vendor-prefixed/cokama/import-core/src/Support/SecretBox.php:67
+#: vendor-prefixed/cokama/import-core/src/Support/SecretBox.php:71
+msgid "The stored secret could not be read on this site."
+msgstr "Het opgeslagen geheim kon niet op deze site worden gelezen."
+
+#: vendor-prefixed/cokama/import-core/src/Support/SecretBox.php:97
+msgid ""
+"The site secret keys are not configured, so keys cannot be stored securely."
+msgstr ""
+"De geheime sleutels van de site zijn niet geconfigureerd, dus sleutels "
+"kunnen niet veilig worden opgeslagen."
+
+#: vendor-prefixed/cokama/import-core/src/Support/TempFile.php:32
+msgid "Could not create a temporary file for the upload."
+msgstr "Kan geen tijdelijk bestand maken voor de upload."
+
+#: vendor-prefixed/cokama/import-core/src/Support/TempFile.php:37
+msgid "Could not write the temporary upload file."
+msgstr "Kan het tijdelijke uploadbestand niet schrijven."
+
+#: vendor-prefixed/cokama/import-core/src/Sync/Importer.php:106
+msgid "The feed returned no rows."
+msgstr "De feed heeft geen rijen geretourneerd."
+
+#: vendor-prefixed/cokama/import-core/src/Sync/Importer.php:110
+msgid "The feed columns changed. The last good data is still shown."
+msgstr ""
+"De feedkolommen zijn gewijzigd. De laatste goede gegevens worden nog steeds "
+"weergegeven."
+
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:51
+msgid "Clean"
+msgstr "Strak"
+
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:80
+msgid "Minimal"
+msgstr "Minimaal"
+
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:109
+msgid "Striped"
+msgstr "Gestreept"
+
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:138
+msgid "Bold"
+msgstr "Vet"
+
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:167
+msgid "Dark"
+msgstr "Donker"
+
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:196
+msgid "Soft cards"
+msgstr "Zachte kaarten"
+
+#. translators: 1: colour pair name, 2: theme name.
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:483
+#, php-format
+msgid ""
+"The %1$s in the %2$s theme is hard to read. Choose a darker or lighter "
+"accent colour."
+msgstr ""
+"De %1$s in het %2$s-thema is moeilijk te lezen. Kies een donkerdere of "
+"lichtere accentkleur."
+
+#. translators: 1: theme name.
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:499
+#, php-format
+msgid ""
+"The accent colour is too pale to read as a heading in the %s theme. Choose a "
+"darker colour."
+msgstr ""
+"De accentkleur is te bleek om als kop in het %s-thema te lezen. Kies een "
+"donkerdere kleur."
+
+#. Plugin Name of the plugin
+#: cokama-price-lists.php src/Admin/Admin.php:84 src/Plugin.php:89
+msgid "Cokama Price Lists"
+msgstr "Cokama Price Lists"
+
+#. Plugin URI of the plugin
+#: cokama-price-lists.php
+msgid "https://cokama.com/tools/cokama-price-lists/"
+msgstr "https://cokama.com/tools/cokama-price-lists/"
+
+#. Description of the plugin
+#: cokama-price-lists.php
+msgid ""
+"Menus and price lists for cafés, restaurants, trades, halls and small "
+"suppliers."
+msgstr ""
+"Menukaarten en prijslijsten voor cafés, restaurants, ambachten, zalen en "
+"kleine leveranciers."
+
+#. Author of the plugin
+#: cokama-price-lists.php
+msgid "iWorks Ireland"
+msgstr "iWorks Ierland"
+
+#. Author URI of the plugin
+#: cokama-price-lists.php
+msgid "https://cokama.com/"
+msgstr "https://cokama.com/"
+
+#: src/Admin/Admin.php:85 src/Admin/Admin.php:156
+msgid "Price Lists"
+msgstr "Price Lists"
+
+#: src/Admin/Admin.php:122 src/Admin/Admin.php:458 src/Admin/Admin.php:490
+#: src/Admin/Admin.php:517 src/Admin/Admin.php:536 src/Admin/Admin.php:559
+#: src/Admin/Admin.php:589 src/Admin/Admin.php:668
+msgid "You cannot manage price lists."
+msgstr "U kunt geen prijslijsten beheren."
+
+#: src/Admin/Admin.php:157 src/Admin/Admin.php:164 src/Admin/Admin.php:219
+msgid "Add price list"
+msgstr "Prijslijst toevoegen"
+
+#: src/Admin/Admin.php:158
+msgid "Settings"
+msgstr "Instellingen"
+
+#: src/Admin/Admin.php:162
+msgid "No price lists yet"
+msgstr "Nog geen prijslijsten"
+
+#: src/Admin/Admin.php:163
+msgid ""
+"Add a menu or a price list, then place it on a page with the shortcode, the "
+"block or the Elementor widget."
+msgstr ""
+"Voeg een menu of een prijslijst toe en plaats deze vervolgens op een pagina "
+"met de shortcode, het blok of de Elementor-widget."
+
+#: src/Admin/Admin.php:169 src/Admin/Admin.php:226
+msgid "Title"
+msgstr "Titel"
+
+#: src/Admin/Admin.php:169
+msgid "Shortcode"
+msgstr "Shortcode"
+
+#: src/Admin/Admin.php:169
+msgid "Actions"
+msgstr "Acties"
+
+#: src/Admin/Admin.php:180 src/Admin/Admin.php:264
+msgid "Copy"
+msgstr "Kopiëren"
+
+#: src/Admin/Admin.php:189
+msgid "Edit"
+msgstr "Bewerken"
+
+#: src/Admin/Admin.php:190
+msgid "Duplicate list"
+msgstr "Dubbele lijst"
+
+#: src/Admin/Admin.php:198 src/Admin/Admin.php:388
+msgid "Import CSV"
+msgstr "CSV importeren"
+
+#: src/Admin/Admin.php:215
+msgid "That price list was not found."
+msgstr "Die prijslijst is niet gevonden."
+
+#: src/Admin/Admin.php:219
+msgid "Edit price list"
+msgstr "Prijslijst bewerken"
+
+#: src/Admin/Admin.php:220
+msgid "Section deleted."
+msgstr "Sectie verwijderd."
+
+#: src/Admin/Admin.php:220 src/Admin/Admin.php:724
+msgid "Undo"
+msgstr "Ongedaan maken"
+
+#: src/Admin/Admin.php:228 src/Elementor/Widget.php:115 block/index.js:36
+msgid "Layout"
+msgstr "Indeling"
+
+#: src/Admin/Admin.php:234 src/Elementor/Widget.php:123
+msgid "Theme"
+msgstr "Thema"
+
+#: src/Admin/Admin.php:241
+msgid "Accent"
+msgstr "Accent"
+
+#: src/Admin/Admin.php:242 src/Elementor/Widget.php:131
+msgid "Cards columns"
+msgstr "Kaarten kolommen"
+
+#: src/Admin/Admin.php:248
+msgid "Show tag legend"
+msgstr "Toon taglegenda"
+
+#: src/Admin/Admin.php:249
+msgid "Show allergen key"
+msgstr "Toon allergeensleutel"
+
+#: src/Admin/Admin.php:251 src/Admin/Admin.php:430
+msgid "Currency symbol"
+msgstr "Valutasymbool"
+
+#: src/Admin/Admin.php:252
+msgid "Position"
+msgstr "Positie"
+
+#: src/Admin/Admin.php:253 src/Admin/Admin.php:442
+msgid "Decimals"
+msgstr "Decimalen"
+
+#: src/Admin/Admin.php:260
+msgid "Add section"
+msgstr "Sectie toevoegen"
+
+#: src/Admin/Admin.php:268
+msgid "Desktop"
+msgstr "Bureaublad"
+
+#: src/Admin/Admin.php:269
+msgid "Tablet"
+msgstr "Tablet"
+
+#: src/Admin/Admin.php:274
+msgid "Save price list"
+msgstr "Prijslijst opslaan"
+
+#: src/Admin/Admin.php:278
+msgid "Delete price list"
+msgstr "Prijslijst verwijderen"
+
+#: src/Admin/Admin.php:291 assets/js/admin.js:112
+msgid "Section"
+msgstr "Sectie"
+
+#: src/Admin/Admin.php:293 assets/js/admin.js:114
+msgid "Section title"
+msgstr "Sectietitel"
+
+#: src/Admin/Admin.php:294 assets/js/admin.js:115
+msgid "Move up"
+msgstr "Ga omhoog"
+
+#: src/Admin/Admin.php:295 assets/js/admin.js:116
+msgid "Move down"
+msgstr "Ga naar beneden"
+
+#: src/Admin/Admin.php:296 assets/js/admin.js:117
+msgid "Delete section"
+msgstr "Sectie verwijderen"
+
+#: src/Admin/Admin.php:303 assets/js/admin.js:119
+msgid "Add item"
+msgstr "Artikel toevoegen"
+
+#: src/Admin/Admin.php:319 assets/js/admin.js:91
+msgid "Item"
+msgstr "Item"
+
+#: src/Admin/Admin.php:320 assets/js/admin.js:92
+msgid "Price"
+msgstr "Prijs"
+
+#: src/Admin/Admin.php:321 assets/js/admin.js:93
+msgid "Description"
+msgstr "Beschrijving"
+
+#: src/Admin/Admin.php:322 assets/js/admin.js:94
+msgid "First price label"
+msgstr "Eerste prijsetiket"
+
+#: src/Admin/Admin.php:323 assets/js/admin.js:95
+msgid "Second price label"
+msgstr "Tweede prijsetiket"
+
+#: src/Admin/Admin.php:324 assets/js/admin.js:96
+msgid "Second price"
+msgstr "Tweede prijs"
+
+#: src/Admin/Admin.php:325 src/Frontend/Renderer.php:133 assets/js/admin.js:97
+msgid "Tags"
+msgstr "Labels"
+
+#: src/Admin/Admin.php:336 assets/js/admin.js:98
+msgid "Custom tags"
+msgstr "Aangepaste tags"
+
+#: src/Admin/Admin.php:337 src/Frontend/Renderer.php:144 assets/js/admin.js:99
+msgid "Allergens"
+msgstr "Allergenen"
+
+#: src/Admin/Admin.php:343 assets/js/admin.js:100
+msgid "Hidden"
+msgstr "Verborgen"
+
+#: src/Admin/Admin.php:344 assets/js/admin.js:101
+msgid "Move item up"
+msgstr "Verplaats het item naar boven"
+
+#: src/Admin/Admin.php:345 assets/js/admin.js:102
+msgid "Move item down"
+msgstr "Verplaats item naar beneden"
+
+#: src/Admin/Admin.php:385
+msgid "Choose a price list before importing."
+msgstr "Kies een prijslijst voordat u importeert."
+
+#: src/Admin/Admin.php:389
+msgid ""
+"Upload a CSV with columns section, item, description, price, price 2 label, "
+"price 2, tags and allergens. You will see a preview before anything is saved."
+msgstr ""
+"Upload een CSV met kolommen sectie, artikel, beschrijving, prijs, prijs 2 "
+"label, prijs 2, tags en allergenen. U ziet een voorbeeld voordat er iets "
+"wordt opgeslagen."
+
+#: src/Admin/Admin.php:390
+msgid "Download sample CSV"
+msgstr "Voorbeeld-CSV downloaden"
+
+#: src/Admin/Admin.php:397
+msgid "Preview import"
+msgstr "Voorbeeld importeren"
+
+#: src/Admin/Admin.php:402
+msgid "Preview"
+msgstr "Voorbeeld"
+
+#: src/Admin/Admin.php:413
+msgid "Save imported items"
+msgstr "Bewaar geïmporteerde items"
+
+#: src/Admin/Admin.php:425
+msgid "Price list settings"
+msgstr "Instellingen prijslijst"
+
+#: src/Admin/Admin.php:431
+msgid "Symbol position"
+msgstr "Symbool positie"
+
+#: src/Admin/Admin.php:433
+msgid "Site default"
+msgstr "Standaard van de site"
+
+#: src/Admin/Admin.php:443
+msgid "Thousands separator"
+msgstr "Scheidingsteken voor duizendtallen"
+
+#: src/Admin/Admin.php:444
+msgid "Decimal separator"
+msgstr "Decimaal scheidingsteken"
+
+#: src/Admin/Admin.php:445
+msgid "Remove data on uninstall"
+msgstr "Verwijder gegevens bij het verwijderen"
+
+#: src/Admin/Admin.php:445
+msgid "Delete price lists and settings when the plugin is uninstalled."
+msgstr ""
+"Verwijder prijslijsten en instellingen wanneer de plug-in wordt verwijderd."
+
+#: src/Admin/Admin.php:468 src/Elementor/Widget.php:102
+#: src/Elementor/Widget.php:107 src/Storage/Lists.php:32 block/index.js:26
+#: block/index.js:28
+msgid "Price list"
+msgstr "Prijslijst"
+
+#. translators: %d: size in megabytes.
+#: src/Admin/Admin.php:628
+#, php-format
+msgid "Choose a file smaller than %d MB."
+msgstr "Kies een bestand dat kleiner is dan %d MB."
+
+#: src/Admin/Admin.php:685
+msgid "You do not have permission to do that."
+msgstr "U heeft daarvoor geen toestemming."
+
+#: src/Admin/Admin.php:724
+msgid "Price list deleted."
+msgstr "Prijslijst verwijderd."
+
+#: src/Admin/Admin.php:843
+msgid "Want offers, supplier-feed prices and a printable menu?"
+msgstr "Wilt u aanbiedingen, leveranciersvoerprijzen en een printbaar menu?"
+
+#: src/Admin/Admin.php:843
+msgid ""
+"Cokama All Access: every Cokama Pro plugin, $10/year + VAT, 30-day money-back"
+msgstr ""
+"Cokama All Access: elke Cokama Pro plug-in, $10/jaar + BTW, 30 dagen geld-"
+"terug-garantie"
+
+#: src/Admin/Admin.php:844
+msgid "Dismiss"
+msgstr "Negeren"
+
+#. translators: 1: café list id, 2: hall list id.
+#: src/Cli/Demo.php:51
+#, php-format
+msgid "Harbour Café menu id %1$d. Room hire id %2$d."
+msgstr "Harbor Café-menu-id %1$d. Zaalhuur-id %2$d."
+
+#: src/Elementor/Elementor.php:57
+msgid "Cokama"
+msgstr "Cokama"
+
+#: src/Elementor/Widget.php:54
+msgid "Cokama Price List"
+msgstr "Cokama Prijslijst"
+
+#: src/Elementor/Widget.php:90 block/index.js:12
+msgid "Choose a price list"
+msgstr "Kies een prijslijst"
+
+#: src/Elementor/Widget.php:95 src/Elementor/Widget.php:117
+#: src/Elementor/Widget.php:134 src/Elementor/Widget.php:154 block/index.js:39
+msgid "Use the list setting"
+msgstr "Gebruik de lijstinstelling"
+
+#: src/Elementor/Widget.php:144 block/index.js:48
+msgid "One section"
+msgstr "Eén sectie"
+
+#: src/Elementor/Widget.php:151
+msgid "Tag legend"
+msgstr "Taglegende"
+
+#: src/Elementor/Widget.php:155
+msgid "Show"
+msgstr "Toon"
+
+#: src/Elementor/Widget.php:156
+msgid "Hide"
+msgstr "Verbergen"
+
+#: src/Frontend/Renderer.php:248
+msgid "Allergens:"
+msgstr "Allergenen:"
+
+#: src/Import/CsvImport.php:71
+msgid "The CSV file has no rows."
+msgstr "Het CSV-bestand bevat geen rijen."
+
+#: src/Import/CsvImport.php:82
+msgid "The CSV needs at least section, item and price columns."
+msgstr "De CSV heeft minimaal sectie-, artikel- en prijskolommen nodig."
+
+#: src/Import/CsvImport.php:102 src/Support/Config.php:132 block/index.js:40
+msgid "Menu"
+msgstr "Menu"
+
+#: src/Plugin.php:93
+msgid "Menus and price lists for cafés, restaurants, trades and halls."
+msgstr "Menukaarten en prijslijsten voor cafés, restaurants, winkels en zalen."
+
+#: src/Plugin.php:94
+msgid "Menus and price lists, kept tidy."
+msgstr "Menukaarten en prijslijsten, netjes bijgehouden."
+
+#: src/Storage/Lists.php:31
+msgid "Price lists"
+msgstr "Prijslijsten"
+
+#. translators: %s: original list title.
+#: src/Storage/Lists.php:177
+#, php-format
+msgid "%s (copy)"
+msgstr "%s (kopie)"
+
+#: src/Support/Config.php:91 assets/js/admin.js:48
+msgid "Vegan"
+msgstr "Veganistisch"
+
+#: src/Support/Config.php:92 assets/js/admin.js:49
+msgid "Vegetarian"
+msgstr "Vegetarisch"
+
+#: src/Support/Config.php:93 assets/js/admin.js:50
+msgid "Gluten free"
+msgstr "Glutenvrij"
+
+#: src/Support/Config.php:94 assets/js/admin.js:51
+msgid "Dairy free"
+msgstr "Zuivelvrij"
+
+#: src/Support/Config.php:95 assets/js/admin.js:52
+msgid "Spicy"
+msgstr "Pittig"
+
+#: src/Support/Config.php:96 assets/js/admin.js:53
+msgid "New"
+msgstr "Nieuw"
+
+#: src/Support/Config.php:97 assets/js/admin.js:54
+msgid "Popular"
+msgstr "Populair"
+
+#: src/Support/Config.php:108 assets/js/admin.js:63
+msgid "Celery"
+msgstr "Selderij"
+
+#: src/Support/Config.php:109 assets/js/admin.js:64
+msgid "Cereals containing gluten"
+msgstr "Granen die gluten bevatten"
+
+#: src/Support/Config.php:110 assets/js/admin.js:65
+msgid "Crustaceans"
+msgstr "Schaaldieren"
+
+#: src/Support/Config.php:111 assets/js/admin.js:66
+msgid "Eggs"
+msgstr "Eieren"
+
+#: src/Support/Config.php:112 assets/js/admin.js:67
+msgid "Fish"
+msgstr "Vis"
+
+#: src/Support/Config.php:113 assets/js/admin.js:68
+msgid "Lupin"
+msgstr "Lupine"
+
+#: src/Support/Config.php:114 assets/js/admin.js:69
+msgid "Milk"
+msgstr "Melk"
+
+#: src/Support/Config.php:115 assets/js/admin.js:70
+msgid "Molluscs"
+msgstr "Weekdieren"
+
+#: src/Support/Config.php:116 assets/js/admin.js:71
+msgid "Mustard"
+msgstr "Mosterd"
+
+#: src/Support/Config.php:117 assets/js/admin.js:72
+msgid "Nuts"
+msgstr "Noten"
+
+#: src/Support/Config.php:118 assets/js/admin.js:73
+msgid "Peanuts"
+msgstr "Pinda's"
+
+#: src/Support/Config.php:119 assets/js/admin.js:74
+msgid "Sesame"
+msgstr "Sesam"
+
+#: src/Support/Config.php:120 assets/js/admin.js:75
+msgid "Soya"
+msgstr "Soja"
+
+#: src/Support/Config.php:121 assets/js/admin.js:76
+msgid "Sulphites"
+msgstr "Zwaveldioxide en sulfieten"
+
+#: src/Support/Config.php:133 block/index.js:41
+msgid "Cards"
+msgstr "Kaarten"
+
+#: src/Support/Money.php:108
+msgid "POA"
+msgstr "POA"
+
+#. translators: %s: formatted price.
+#: src/Support/Money.php:118
+#, php-format
+msgid "from %s"
+msgstr "vanaf %s"
+
+#: block/block.json
+msgctxt "block title"
+msgid "Cokama Price List"
+msgstr "Cokama Prijslijst"
+
+#: block/block.json
+msgctxt "block description"
+msgid "Show a menu or price list."
+msgstr "Toon een menu of prijslijst."
+
+#: block/block.json
+msgctxt "block keyword"
+msgid "menu"
+msgstr "Menu"
+
+#: block/block.json
+msgctxt "block keyword"
+msgid "price"
+msgstr "Prijs"
+
+#: block/block.json
+msgctxt "block keyword"
+msgid "list"
+msgstr "Lijst"
+
+#: block/block.json
+msgctxt "block keyword"
+msgid "cafe"
+msgstr "Café"
+
+#: block/block.json
+msgctxt "block keyword"
+msgid "cokama"
+msgstr "cokama"

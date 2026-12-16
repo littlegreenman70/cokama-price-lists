@@ -1,0 +1,280 @@
+.cokama-pl {
+	--cokama-pl-bg: #ffffff;
+	--cokama-pl-text: #1d2327;
+	--cokama-pl-muted: #4a5560;
+	--cokama-pl-line: #dfe3e8;
+	--cokama-pl-accent: #2271b1;
+	--cokama-pl-surface: #ffffff;
+	--cokama-pl-radius: 0.5rem;
+	--cokama-pl-space: 0.9rem;
+	--cokama-pl-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+	--cokama-pl-badge-bg: #eef2f7;
+	--cokama-pl-badge-text: #26323d;
+	--cokama-pl-row-alt: #f7f9fb;
+	--cokama-pl-header-bg: transparent;
+	--cokama-pl-header-text: var(--cokama-pl-text);
+	--cokama-pl-heading: var(--cokama-pl-accent-ink, var(--cokama-pl-accent));
+	--cokama-pl-accent-ink: var(--cokama-pl-accent);
+	--cokama-pl-accent-text: #ffffff;
+	--cokama-pl-button-bg: #ffffff;
+	--cokama-pl-button-border: #dfe3e8;
+	background: var(--cokama-pl-bg);
+	color: var(--cokama-pl-text);
+	padding: var(--cokama-pl-space);
+	border-radius: var(--cokama-pl-radius);
+}
+
+.cokama-pl__heading {
+	color: var(--cokama-pl-heading, var(--cokama-pl-accent-ink, var(--cokama-pl-accent)));
+	border-bottom: var(--cokama-pl-header-band, 3px) solid var(--cokama-pl-accent);
+	margin: 0 0 0.75rem;
+	padding-bottom: 0.25rem;
+}
+
+.cokama-pl--theme-clean .cokama-pl__heading {
+	background: var(--cokama-pl-surface);
+}
+
+.cokama-pl__items,
+.cokama-pl__tags,
+.cokama-pl__legend-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.cokama-pl__item {
+	margin: 0 0 0.85rem;
+}
+
+.cokama-pl__row {
+	display: flex;
+	align-items: baseline;
+	gap: 0.4rem;
+}
+
+.cokama-pl__name {
+	font-weight: 700;
+}
+
+.cokama-pl__leader {
+	flex: 1 1 auto;
+	border-bottom: 1px dotted var(--cokama-pl-line);
+	min-width: 1.5rem;
+	transform: translateY(-0.2rem);
+}
+
+.cokama-pl__prices {
+	white-space: nowrap;
+}
+
+.cokama-pl__price {
+	white-space: nowrap;
+}
+
+.cokama-pl__price + .cokama-pl__price {
+	margin-left: 0.6rem;
+}
+
+.cokama-pl__desc,
+.cokama-pl__item-allergens,
+.cokama-pl__legend-title {
+	color: var(--cokama-pl-muted);
+	margin: 0.2rem 0 0;
+}
+
+.cokama-pl__item-allergens {
+	font-size: 0.85em;
+}
+
+.cokama-pl__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+	margin-top: 0.35rem;
+}
+
+.cokama-pl__tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	background: var(--cokama-pl-badge-bg);
+	color: var(--cokama-pl-badge-text);
+	border-radius: 999px;
+	padding: 0.1rem 0.45rem;
+	font-size: 0.85rem;
+}
+
+.cokama-pl__vh {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+}
+
+.cokama-pl--layout-cards .cokama-pl__items {
+	align-items: stretch;
+	display: grid;
+	gap: var(--cokama-pl-space);
+	grid-auto-rows: 1fr;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cokama-pl--layout-cards.cokama-pl--cols-1 .cokama-pl__items {
+	grid-template-columns: 1fr;
+}
+
+.cokama-pl--layout-cards.cokama-pl--cols-3 .cokama-pl__items {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cokama-pl--layout-cards .cokama-pl__items > .cokama-pl__item:only-child {
+	grid-column: 1 / -1;
+}
+
+.cokama-pl--layout-cards .cokama-pl__item {
+	background: var(--cokama-pl-surface);
+	border: 1px solid var(--cokama-pl-line);
+	border-radius: var(--cokama-pl-radius);
+	box-shadow: var(--cokama-pl-shadow);
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	min-height: 11.5rem;
+	padding: var(--cokama-pl-space);
+}
+
+.cokama-pl--layout-cards .cokama-pl__row {
+	display: block;
+}
+
+.cokama-pl--layout-cards .cokama-pl__name {
+	display: block;
+}
+
+.cokama-pl--layout-cards .cokama-pl__prices {
+	display: block;
+	margin-top: 0.35rem;
+	white-space: normal;
+}
+
+.cokama-pl--layout-cards .cokama-pl__price + .cokama-pl__price {
+	margin-left: 0;
+}
+
+.cokama-pl--layout-cards .cokama-pl__price-sep {
+	color: var(--cokama-pl-muted);
+}
+
+.cokama-pl--layout-cards.cokama-pl--theme-minimal .cokama-pl__item {
+	background: #ffffff;
+	border: 1px solid #dfe3e8;
+	border-radius: 0.5rem;
+}
+
+/* Shared theme looks, in picker order. */
+
+.cokama-pl--theme-minimal .cokama-pl__heading {
+	border-bottom: 0;
+}
+
+.cokama-pl--theme-minimal .cokama-pl__tag {
+	background: transparent;
+	border-radius: 2px;
+	color: var(--cokama-pl-muted);
+	padding: 0;
+}
+
+.cokama-pl--theme-minimal .cokama-pl__leader {
+	border-bottom-color: var(--cokama-pl-muted);
+	opacity: 0.35;
+}
+
+.cokama-pl--theme-striped .cokama-pl__item {
+	border-radius: var(--cokama-pl-radius);
+	padding: 0.3rem 0.55rem;
+}
+
+.cokama-pl--theme-striped .cokama-pl__item:nth-child(even) {
+	background: var(--cokama-pl-row-alt);
+}
+
+.cokama-pl--theme-bold .cokama-pl__heading {
+	background: var(--cokama-pl-accent);
+	border-bottom: 0;
+	border-radius: var(--cokama-pl-radius);
+	color: var(--cokama-pl-accent-text);
+	padding: 0.45rem 0.75rem;
+}
+
+.cokama-pl--theme-bold .cokama-pl__price {
+	font-size: 1.14em;
+	font-weight: 800;
+}
+
+.cokama-pl--theme-bold .cokama-pl__leader {
+	border-bottom-width: 2px;
+}
+
+.cokama-pl--theme-soft .cokama-pl__section {
+	background: var(--cokama-pl-surface);
+	border: 1px solid var(--cokama-pl-line);
+	border-radius: var(--cokama-pl-radius);
+	box-shadow: var(--cokama-pl-shadow);
+	margin-bottom: var(--cokama-pl-space);
+	padding: var(--cokama-pl-space);
+}
+
+.cokama-pl--theme-soft.cokama-pl--layout-cards .cokama-pl__section {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	margin-bottom: 0;
+	padding: 0;
+}
+
+.cokama-pl__legend,
+.cokama-pl__allergens {
+	margin-top: 1.25rem;
+}
+
+.cokama-pl__legend-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+
+.cokama-pl__allergen-key {
+	color: var(--cokama-pl-muted);
+	font-size: 0.9em;
+	list-style: decimal;
+	margin: 0.3rem 0 0;
+	padding-left: 1.2rem;
+}
+
+.cokama-pl__allergen-key li {
+	break-inside: avoid;
+	margin: 0 0 0.2rem;
+}
+
+@media (max-width: 640px) {
+	.cokama-pl__row {
+		flex-wrap: wrap;
+	}
+
+	.cokama-pl__leader {
+		display: none;
+	}
+
+	.cokama-pl__prices {
+		flex: 1 0 100%;
+		white-space: normal;
+	}
+
+	.cokama-pl--layout-cards .cokama-pl__items,
+	.cokama-pl--layout-cards.cokama-pl--cols-3 .cokama-pl__items {
+		grid-template-columns: 1fr;
+	}
+}

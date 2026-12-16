@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cokama/price-list",
+	"title": "Cokama Price List",
+	"category": "widgets",
+	"icon": "food",
+	"description": "Show a menu or price list.",
+	"keywords": [ "menu", "price", "list", "cafe", "cokama" ],
+	"textdomain": "cokama-price-lists",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"listId": { "type": "number", "default": 0 },
+		"layout": { "type": "string", "default": "" },
+		"theme": { "type": "string", "default": "" },
+		"columns": { "type": "string", "default": "" },
+		"section": { "type": "string", "default": "" },
+		"showLegend": { "type": "string", "default": "" }
+	},
+	"editorScript": "cokama-pl-block",
+	"style": "cokama-pl-frontend"
+}
